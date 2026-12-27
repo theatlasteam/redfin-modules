@@ -136,6 +136,43 @@ The first module that combines both extension points. The shell extension inject
 
 A Dynamic-Island-style activity pill designed for notch-less hardware: instead of faking a camera cutout, it floats in the empty centre of the status bar (between the clock and the status icons) as a slim capsule, and stretches open for events — charging (with a fill ring and a persistent compact percentage), low battery, Wi-Fi connect/disconnect, and torch / Do Not Disturb changes observed from the stock shell's `#stFlags` indicators. Tapping it expands a detail line (battery voltage/temperature/technology, network name). Reads `redfin.power` (`getBattery`, `battery_changed`) and `redfin.wifi` (`getStatus`, `status_changed`) defensively, honours the `redfin.pulse.v1` settings key in `localStorage`, hides on the lock screen, and disables its transitions under the stock Reduce-effects (`fast`) profile and `prefers-reduced-motion`. Inherits the shell's `--font` (Medeo Sans), so it needs no UI kit or companion app.
 
+
+## Shared UI Kit module
+
+The OS ships a built-in `org.redfin.uikit` module that serves the shared Redfin design system at `/modules/org.redfin.uikit/ui/`:
+
+- `tokens.css` — color, surface, radius and motion variables (dark/light aware)
+- `kit.css` — buttons, switches, sliders, selection, segmented controls, inputs, tiles, lists, progress, dialogs, sheets and toasts
+- `app.css` — mobile app page scaffold (`main.body`, typography, cards, rows, fields, keys)
+- `theme.js` — syncs the shell light/accent theme from `localStorage`
+- `kit.js` — `window.RedfinUI` / `window.RedfinKit` helper API
+
+Module apps should include the module assets instead of defining their own visual language:
+
+```html
+<link rel="stylesheet" href="/modules/org.redfin.uikit/ui/tokens.css">
+<link rel="stylesheet" href="/modules/org.redfin.uikit/ui/kit.css">
+<link rel="stylesheet" href="/modules/org.redfin.uikit/ui/app.css">
+<script src="/modules/org.redfin.uikit/ui/theme.js"></script>
+...
+<script src="/modules/org.redfin.uikit/ui/kit.js"></script>
+```
+
+```js
+RedfinUI.app("My Module", b => {
+  b.append(RedfinUI.card(
+    RedfinUI.row("Status", { sub: "Synced", value: "Ready" }),
+    RedfinUI.switchRow("Enabled", { checked: true, onChange(v) {} }),
+    RedfinUI.sliderRow("Level", { value: 60, onChange(v) {} }),
+    RedfinUI.chips(["All", "Mine"], "All", v => {}),
+    RedfinUI.segmented(["Day", "Week"], "Day", v => {}),
+    RedfinUI.button("Save", { cls: "pri", wide: true, onClick() {} })
+  ));
+});
+```
+
+`RedfinUI` also exports `card`, `list`, `row`, `button`, `chips`, `segmented`, `switchRow`, `sliderRow`, `input`, `toast`, `modal`, `confirm`, `sheet`, `app`, plus the lower-level `watch`, `unwatch`, `slider`, `toggle`, and `palette` helpers. Use `RedfinUI.esc` when interpolating dynamic text.
+
 ## Shell extension contract
 
 A module opts into shell customization in `module.toml`:

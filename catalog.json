@@ -31,17 +31,17 @@
         },
         {
           "path": "org.redfin.demo.hello/apps/hello/index.html",
-          "sha256": "aeaf300d15c1838991ee3a16696eed5e6cc1eb5950db390842bca2947ff9e185",
+          "sha256": "8b81389212ad7e8acbdb30848ed3eb9808fa13a6c8687c6b0f653d9188598d5f",
           "executable": false
         },
         {
           "path": "org.redfin.demo.hello/apps/hello/style.css",
-          "sha256": "12f698b2d9c129ab1ad76d9132c60208d8c2f7bccc7607a830963e139f177807",
+          "sha256": "f1553976b63520a7ea988722d581d18fa3caa6801cb98b81e93a0e1aba07d325",
           "executable": false
         },
         {
           "path": "org.redfin.demo.hello/apps/hello/app.js",
-          "sha256": "c9e13c4b3fb0afdb5cf581f3010b0cdc9a9b81eb6ee63a6a79235915dbe3d009",
+          "sha256": "d911ff0606674ca3990bee80a1c4dfdd7c7fbc612f76612d5f207e27af6f9095",
           "executable": false
         },
         {
@@ -159,7 +159,7 @@
         },
         {
           "path": "org.redfin.mod.focus/apps/focus/index.html",
-          "sha256": "56a0e5efee9fd5f2011f6ddd2d4d644f2b6a0c86dda47f9f03d7647b6dd7ce3c",
+          "sha256": "cce6528301d3fde29a23beaa7d10cb8d39f54adb8c65d8cf2fe79f80174e8a89",
           "executable": false
         },
         {
@@ -220,7 +220,7 @@
         },
         {
           "path": "org.redfin.mod.aurora/apps/aurora/index.html",
-          "sha256": "f03427f1076f267eab41ddeacb90e16b3e98b5a0c6db329a413cbdf0c69dea15",
+          "sha256": "36463d5f12dd5eaffed6f8907b5363bc2f30b6f8c912a280876a938b5c7682f2",
           "executable": false
         },
         {

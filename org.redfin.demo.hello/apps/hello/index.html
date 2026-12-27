@@ -3,35 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#22A0B5">
 <title>Hello Store</title>
+<link rel="stylesheet" href="/modules/org.redfin.uikit/ui/tokens.css">
+<link rel="stylesheet" href="/modules/org.redfin.uikit/ui/kit.css">
+<link rel="stylesheet" href="/modules/org.redfin.uikit/ui/app.css">
 <link rel="stylesheet" href="style.css">
+<script src="/modules/org.redfin.uikit/ui/theme.js"></script>
 </head>
 <body>
-<main class="hello">
-  <section class="hero">
-    <div class="badge">Redfin Module Store</div>
-    <h1 id="greeting">Hello!</h1>
-    <p>This app was installed from a module bundle. Modules can add apps or extend system services.</p>
-  </section>
-  <section class="card">
-    <div class="stat">
-      <span class="label">Taps</span>
-      <strong id="count">0</strong>
-    </div>
-    <button id="tap" type="button">Tap me</button>
-    <button id="reset" class="ghost" type="button">Reset</button>
-  </section>
-  <section class="card info">
-    <h2>Installed module</h2>
-    <dl>
-      <div><dt>Module</dt><dd>org.redfin.demo.hello</dd></div>
-      <div><dt>Version</dt><dd>1.0.0</dd></div>
-      <div><dt>Kind</dt><dd>app (declarative, no service process)</dd></div>
-    </dl>
-    <p class="time" id="time"></p>
-  </section>
-</main>
+<main class="body"></main>
+<script src="/modules/org.redfin.uikit/ui/kit.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
