@@ -1,0 +1,17 @@
+{
+  "id": "focus",
+  "name": "Focus Timer",
+  "short_name": "Focus",
+  "description": "A calm Pomodoro timer with 25-minute focus and 5-minute break presets.",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "theme_color": "#3E82F7",
+  "background_color": "#000000",
+  "category": "application"
+}

@@ -1,0 +1,8 @@
+id = "org.redfin.mod.focus"
+name = "Focus Timer"
+version = "1.0.0"
+kind = "app"
+provides = ["app.focus"]
+restart = "never"
+enabled = true
+priority = 50

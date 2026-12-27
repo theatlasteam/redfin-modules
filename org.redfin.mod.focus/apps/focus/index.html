@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Focus Timer</title>
+<link rel="stylesheet" href="/apps/system/tokens.css">
+<script src="/apps/system/theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="focus">
+<main class="focus">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Focus Timer</p>
+      <h1 id="modeTitle">Deep Focus</h1>
+    </div>
+    <div class="streak" aria-live="polite">
+      <strong id="sessions">0</strong>
+      <small>today</small>
+    </div>
+  </header>
+
+  <section class="timer-card" aria-label="Timer">
+    <div class="dial">
+      <svg viewBox="0 0 220 220" aria-hidden="true">
+        <circle class="track" cx="110" cy="110" r="96"></circle>
+        <circle class="ring" id="ring" cx="110" cy="110" r="96"></circle>
+      </svg>
+      <div class="readout">
+        <span id="time" role="timer" aria-label="Time remaining">25:00</span>
+        <small id="statusLabel">Ready</small>
+      </div>
+    </div>
+
+    <div class="presets" role="group" aria-label="Timer preset">
+      <button type="button" id="presetFocus" class="pill on" aria-pressed="true">Focus · 25m</button>
+      <button type="button" id="presetBreak" class="pill" aria-pressed="false">Break · 5m</button>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="reset" class="round" aria-label="Reset timer" title="Reset">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.3 6.1"/><path d="M4 5v6h6"/></svg>
+      </button>
+      <button type="button" id="start" class="pill pri start-btn">Start</button>
+      <button type="button" id="skip" class="round" aria-label="Complete session and switch mode" title="Switch mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6z"/><path d="M18 6v12"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="card stats" aria-label="Session details">
+    <div class="stat">
+      <span class="label">Session length</span>
+      <strong id="lenLabel">25:00</strong>
+    </div>
+    <div class="stat">
+      <span class="label">Finished today</span>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <p class="hint">Focus for 25 minutes, then take a 5 minute break. Progress is saved on this device.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

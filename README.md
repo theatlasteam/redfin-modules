@@ -14,6 +14,7 @@ A downloadable module bundle can contain any combination of:
 1. **Web apps** under `apps/<app-id>/` (each with `manifest.webmanifest`, HTML/JS/CSS, icons). On install these are copied into `/data/redfin/apps/<app-id>/` and appear in the launcher as regular Redfin apps.
 2. **System functionality** specified by `module.toml` (`exec`, `args`, `env`, `provides`, `requires`, `restart`, `priority`) and executable/script/service files. These live under `/data/redfin/modules/<module-id>/` and are discovered and supervised by `redfin-init` at boot.
 3. **App-only modules**: `kind = "app"` modules may omit `exec` (or leave it empty) because they only ship declarative web apps and have nothing to spawn.
+4. **Shell extensions**: any app or extension module can declare an optional `[shell]` table with `script` and/or `style` to inject UI and behavior into the system shell without rebuilding `system.img`.
 
 Installed files are owned by the module store and tracked in `/data/redfin/store-state.json`. Removing a module through the store deletes its module directory, every app directory it installed, and its ownership record.
 
@@ -32,6 +33,22 @@ org.redfin.demo.hello/
 org.redfin.demo.service/
   module.toml                        # kind = "extension", exec + env + provides/requires
   marker.sh                          # executable boot hook
+org.redfin.mod.navbuttons/           # [shell] extension, no exec
+  module.toml
+  shell.js
+  shell.css
+org.redfin.mod.battery/              # [shell] extension, no exec
+  module.toml
+  shell.js
+  shell.css
+org.redfin.mod.focus/                # app module
+  module.toml
+  apps/focus/
+    manifest.webmanifest
+    index.html
+    app.js
+    style.css
+    icon.svg
 ```
 
 ## Catalog format
@@ -74,7 +91,7 @@ org.redfin.demo.service/
 - Only safe relative paths are accepted: absolute paths, `..`, backslashes, and NUL bytes are rejected.
 - `kind = "app"` modules can omit `exec`. Service/extension modules must provide `exec`, and are started by `redfin-init` on the next boot.
 
-## Included example modules
+## Included modules
 
 ### `org.redfin.demo.hello` — app module (`kind = "app"`)
 
@@ -83,6 +100,50 @@ Installs a small polished Hello web app into `/data/redfin/apps/hello/`. It has 
 ### `org.redfin.demo.service` — system extension (`kind = "extension"`)
 
 Installs `/data/redfin/modules/org.redfin.demo.service/marker.sh` and declares `exec`, `args`, `env`, `provides`, and `requires` in `module.toml`. At boot `redfin-init` runs the script, which writes a harmless marker to `/run/redfin/demo-service.marker` and logs to `/run/redfin/logs/org.redfin.demo.service.log`. This demonstrates how modules can extend or change system boot behavior. Service modules take effect after a reboot.
+
+### `org.redfin.mod.navbuttons` — Navigation Buttons (`kind = "app"`, shell extension)
+
+Injects a fixed 3-button navigation pill (Back, Home, Apps) into the system shell and hides the old `.gesture` swipe bar. Back closes the shade, an open app, or the drawer; Home returns to the launcher; Apps toggles the app drawer (closing an open app first). Uses the `window.RedfinShell` API and respects light/dark theme tokens and safe areas.
+
+### `org.redfin.mod.battery` — Battery Percent (`kind = "app"`, shell extension)
+
+Shows the numeric battery percentage next to the status bar battery icon and in the quick settings shade. Polls `redfin.power.getBattery()` and listens for `battery_changed` when available; if the power SDK is missing it quietly does nothing.
+
+### `org.redfin.mod.focus` — Focus Timer (`kind = "app"`, web app)
+
+Installs the standalone `focus` app under `/data/redfin/apps/focus/`. A polished Pomodoro timer with 25-minute focus / 5-minute break presets, start/pause/reset/switch controls, a progress ring, and daily completed-session tracking persisted in `localStorage`. Works entirely offline with no external requests.
+
+## Shell extension contract
+
+A module opts into shell customization in `module.toml`:
+
+```toml
+[shell]
+script = "shell.js"   # optional, safe relative path
+style = "shell.css"   # optional, safe relative path
+```
+
+- Both keys are optional; paths must be relative (`a-zA-Z0-9._-/`), without `..`, absolute paths, backslashes, or NUL bytes. The referenced files must exist in the module bundle.
+- On install the module lives in `/data/redfin/modules/<module-id>/`; the API daemon serves declared shell assets at `GET /modules/<module-id>/<relative-path>` (only from `/data/redfin/modules`, with path-traversal and symlink checks).
+- `org.redfin.modules.shell_extensions()` returns descriptors for enabled installed extensions: `{ module, name, version, script, style }`, where `script`/`style` are asset URLs or `null`.
+- The system shell injects each extension's CSS and JS after boot, isolates load errors and runtime failures from shell startup, and reloads extensions on `modules.store_changed` / `modules.state_changed`. Before reloading or removing an extension it dispatches `window` event `redfin:shell-extensions-unload`, which extensions should use to remove their DOM and timers.
+- Extension scripts use `window.RedfinShell`:
+
+| Member | Behavior |
+| --- | --- |
+| `back()` | Close shade if open, else close the open app, else close the drawer. Returns whether handled. |
+| `closeApp()` | Close the currently open app. |
+| `home()` | Return to the launcher (closes shade, app, and drawer). |
+| `toggleDrawer()` | Open/close the apps drawer; from an app view closes the app and opens the drawer. |
+| `setDrawer(bool)` | Open or close the apps drawer. |
+| `setShade(bool)` | Open or close quick settings. |
+| `openApp(id)` | Launch an installed app by id; returns `false` if unknown. |
+| `getState()` | `{ appOpen, appId, drawerOpen, shadeOpen, locked }`. |
+| `on(event, fn)` | Subscribe to `app-open`, `app-close`, `drawer`, `state` (or `*`); returns an unsubscribe function. |
+
+The shell also refreshes its app registry on `apps.installed` / `apps.uninstalled`, so apps from newly installed store modules appear without a reboot.
+
+Store installs also reject reserved/system app ids, `system_app = true` in store apps, privileged capabilities (`system`, `modules.manage`, wildcards), stock module id collisions, missing SHA-256 checksums, and unsafe paths; directory swaps and store state are transactional with rollback on failure.
 
 ## Store RPC API
 

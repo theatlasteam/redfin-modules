@@ -74,6 +74,110 @@
           "executable": true
         }
       ]
+    },
+    {
+      "id": "org.redfin.mod.navbuttons",
+      "name": "Navigation Buttons",
+      "version": "1.0.0",
+      "description": "Replaces the swipe gesture bar with a polished 3-button navigation bar (Back, Home, Apps) in the Redfin system shell.",
+      "author": "theatlasteam",
+      "kind": "app",
+      "category": "Shell",
+      "icon": null,
+      "apps": [],
+      "service": false,
+      "files": [
+        {
+          "path": "org.redfin.mod.navbuttons/module.toml",
+          "sha256": "45fb2123185f94880d8c57c68608571f8a4e26aa0e5cc06351a5ad8f1d6e368b",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.navbuttons/shell.css",
+          "sha256": "a13c454f8b26e783df419c4738eee7f89bec8389dd0072b55f94b4e5d32f5e3e",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.navbuttons/shell.js",
+          "sha256": "686644575c28d85b452bcf50cc339546ec8de738d7f462e1ab3f096ddbdad7ab",
+          "executable": false
+        }
+      ]
+    },
+    {
+      "id": "org.redfin.mod.battery",
+      "name": "Battery Percent",
+      "version": "1.0.0",
+      "description": "Shows the battery percentage next to the status bar icon and in the quick settings shade.",
+      "author": "theatlasteam",
+      "kind": "app",
+      "category": "Shell",
+      "icon": null,
+      "apps": [],
+      "service": false,
+      "files": [
+        {
+          "path": "org.redfin.mod.battery/module.toml",
+          "sha256": "177201201ed7452a5ef88866ef4c1f39978aa7dc5c14578103100a8382ec3a47",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.battery/shell.css",
+          "sha256": "3a77f1e936269776c1b63d9d33761413bc2d12c7c0b6269e7591431a684ec4e2",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.battery/shell.js",
+          "sha256": "aa25cfb3fcdf9360bc205cef717ddb3ae7b8beccd3cee7f3f20090a40e68fa9a",
+          "executable": false
+        }
+      ]
+    },
+    {
+      "id": "org.redfin.mod.focus",
+      "name": "Focus Timer",
+      "version": "1.0.0",
+      "description": "A calm Pomodoro focus timer with 25-minute focus and 5-minute break presets, saved locally on device.",
+      "author": "theatlasteam",
+      "kind": "app",
+      "category": "Productivity",
+      "icon": "org.redfin.mod.focus/apps/focus/icon.svg",
+      "apps": [
+        "focus"
+      ],
+      "service": false,
+      "files": [
+        {
+          "path": "org.redfin.mod.focus/apps/focus/app.js",
+          "sha256": "880523286cee03040aa2ae2d246a82551ea7d11ce439d3775b7d39063fdb6bbc",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.focus/apps/focus/icon.svg",
+          "sha256": "e521bc6abcbf766d099986c25e6e2afe6e1bd9630f4b99f4149a878ca4790d7a",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.focus/apps/focus/index.html",
+          "sha256": "56a0e5efee9fd5f2011f6ddd2d4d644f2b6a0c86dda47f9f03d7647b6dd7ce3c",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.focus/apps/focus/manifest.webmanifest",
+          "sha256": "abc2ee8caa8fc0361610bc63c01bc7bba231823db703af400d31fedd4f7dca49",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.focus/apps/focus/style.css",
+          "sha256": "81e1d5b0d0e63cbc6e4ae2c9cd5d4a2529b34d731c0408d613bee2621b84b9d8",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.focus/module.toml",
+          "sha256": "858f56ed5d1d42d91835cddb819529eea2cc874e46bdaecaf0889fe49920bcc6",
+          "executable": false
+        }
+      ]
     }
   ]
 }

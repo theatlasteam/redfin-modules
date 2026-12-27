@@ -1,0 +1,33 @@
+/* Battery Percent shell extension: show numeric charge next to the status icon
+   and take over the shade battery readout when available. */
+#redfin-status-battery {
+  display: inline-flex;
+  align-items: center;
+  margin-left: -1px;
+  color: currentColor;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.94;
+  text-shadow: inherit;
+}
+
+#redfin-status-battery[hidden],
+#redfin-shade-battery[hidden] {
+  display: none !important;
+}
+
+#redfin-shade-battery {
+  color: var(--sub, #98989f);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+html.redfin-battery-ext #shadeBattery {
+  display: none;
+}

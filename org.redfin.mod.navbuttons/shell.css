@@ -1,0 +1,153 @@
+/* Navigation Buttons shell extension: replace the swipe bar with a 3-button bar. */
+.gesture,
+#device > .gesture {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Reserve space above the navigation bar on home, drawer, and app views. */
+#home {
+  padding-bottom: 98px !important;
+}
+
+#drawerGrid {
+  padding-bottom: 112px !important;
+}
+
+.app-frame {
+  margin-bottom: 70px !important;
+}
+
+#redfin-nav {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  height: 54px;
+  z-index: 12;
+  display: none;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 5px;
+  border-radius: 29px;
+  background: rgba(20, 20, 23, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 10px 28px rgba(0, 0, 0, 0.42);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  backdrop-filter: blur(22px) saturate(1.45);
+  pointer-events: none;
+  font-family: var(--font, "Medeo Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Only reveal the bar once the lock screen is out of the way. */
+#lock[style*="display: none"] ~ #redfin-nav {
+  display: flex;
+}
+
+#redfin-nav button {
+  pointer-events: auto;
+  flex: 1;
+  height: 44px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  color: var(--text, #f5f5f7);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 0.18s cubic-bezier(0.34, 1.45, 0.64, 1), background 0.18s ease, color 0.18s ease;
+}
+
+#redfin-nav button svg {
+  width: 23px;
+  height: 23px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+#redfin-nav button:active {
+  transform: scale(0.88);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+#redfin-nav button:focus-visible {
+  outline: 2px solid var(--accent, #3E82F7);
+  outline-offset: -3px;
+}
+
+#redfin-nav button.is-active {
+  color: var(--accent, #3E82F7);
+  background: rgba(62, 130, 247, 0.12);
+}
+
+:root.light #redfin-nav {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.7), 0 10px 28px rgba(0, 0, 0, 0.16);
+}
+
+:root.light #redfin-nav button {
+  color: var(--text, #111114);
+}
+
+:root.light #redfin-nav button:active {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+:root.light #redfin-nav button.is-active {
+  color: var(--accent, #3E82F7);
+  background: rgba(62, 130, 247, 0.1);
+}
+
+.fast #redfin-nav {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: #141417eb;
+}
+
+.fast.light #redfin-nav {
+  background: #ffffffe8;
+}
+
+@media (max-height: 640px) {
+  #home {
+    padding-bottom: 86px !important;
+  }
+
+  #drawerGrid {
+    padding-bottom: 98px !important;
+  }
+
+  .app-frame {
+    margin-bottom: 62px !important;
+  }
+
+  #redfin-nav {
+    height: 50px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  #redfin-nav button {
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #redfin-nav button {
+    transition: none;
+  }
+}

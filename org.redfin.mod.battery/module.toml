@@ -1,0 +1,12 @@
+id = "org.redfin.mod.battery"
+name = "Battery Percent"
+version = "1.0.0"
+kind = "app"
+provides = ["shell.battery_percent"]
+restart = "never"
+enabled = true
+priority = 50
+
+[shell]
+script = "shell.js"
+style = "shell.css"
