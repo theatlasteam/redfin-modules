@@ -1,0 +1,12 @@
+id = "org.redfin.mod.aurora"
+name = "Aurora Live Wallpaper"
+version = "1.0.0"
+kind = "app"
+provides = ["app.aurora", "shell.aurora_wallpaper"]
+restart = "never"
+enabled = true
+priority = 50
+
+[shell]
+script = "shell.js"
+style = "shell.css"

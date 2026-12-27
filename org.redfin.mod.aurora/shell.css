@@ -1,0 +1,124 @@
+/*
+ * Aurora Live Wallpaper — shell extension styles.
+ *
+ * One layer injected into #wall by shell.js. Movement is transform-only
+ * (the layer itself is painted once, gradients are pre-softened so no
+ * live blur/filter runs per frame). The shell.js pause class, the
+ * stock Reduce-effects (.fast) profile, and reduced-motion users all
+ * freeze it to a static sky.
+ */
+
+#redfin-aurora {
+  --aurora-sky1: #03081C;
+  --aurora-sky2: #02030A;
+  --aurora-c1: rgba(0, 255, 163, 0.46);
+  --aurora-c2: rgba(0, 207, 255, 0.42);
+  --aurora-c3: rgba(123, 97, 255, 0.37);
+  --aurora-curtain: rgba(0, 207, 255, 0.3);
+  --aurora-dur: 26s;
+  --aurora-sway-dur: 18s;
+
+  position: absolute;
+  inset: -14%;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(115% 60% at 16% -6%, var(--aurora-c1) 0%, transparent 55%),
+    radial-gradient(100% 58% at 86% 6%, var(--aurora-c2) 0%, transparent 56%),
+    radial-gradient(95% 55% at 58% 108%, var(--aurora-c3) 0%, transparent 60%),
+    linear-gradient(180deg, var(--aurora-sky1) 0%, var(--aurora-sky2) 100%);
+  opacity: 0.96;
+  animation: redfin-aurora-drift var(--aurora-dur) ease-in-out infinite alternate;
+  transition: opacity 0.45s ease;
+  will-change: transform;
+}
+
+/* Aurora curtain: a soft diagonal band that sways against the drift. */
+#redfin-aurora::before {
+  content: "";
+  position: absolute;
+  inset: -18% -22%;
+  background: linear-gradient(
+    112deg,
+    transparent 26%,
+    var(--aurora-curtain) 44%,
+    var(--aurora-c2) 54%,
+    var(--aurora-curtain) 66%,
+    transparent 80%
+  );
+  filter: blur(14px);
+  opacity: 0.85;
+  transform: rotate(-7deg) scale(1.15);
+  animation: redfin-aurora-sway var(--aurora-sway-dur) ease-in-out infinite alternate;
+}
+
+/* Stars: two offset dot tiles twinkling out of phase. */
+#redfin-aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 14px 22px, rgba(255, 255, 255, 0.75) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 64px 58px, rgba(255, 255, 255, 0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 102px 34px, rgba(255, 255, 255, 0.65) 50%, transparent 52%),
+    radial-gradient(1px 1px at 38px 96px, rgba(255, 255, 255, 0.45) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 118px 104px, rgba(255, 255, 255, 0.4) 50%, transparent 52%);
+  background-size: 140px 130px;
+  opacity: 0.55;
+  animation: redfin-aurora-twinkle 3.4s ease-in-out infinite alternate;
+}
+
+#redfin-aurora.redfin-aurora-no-stars::after {
+  display: none;
+}
+
+#redfin-aurora.redfin-aurora-paused,
+#redfin-aurora.redfin-aurora-paused::before,
+#redfin-aurora.redfin-aurora-paused::after {
+  animation-play-state: paused;
+}
+
+#redfin-aurora.redfin-aurora-static,
+#redfin-aurora.redfin-aurora-static::before,
+#redfin-aurora.redfin-aurora-static::after {
+  animation: none;
+}
+
+#redfin-aurora.redfin-aurora-dim {
+  opacity: 0.62;
+}
+
+#redfin-aurora.redfin-aurora-swapping {
+  opacity: 0.45;
+}
+
+/* Respect the stock CPU-saver profile and reduced-motion preference
+   even if the scripted pause state has not caught up yet. */
+:root.fast #redfin-aurora,
+:root.fast #redfin-aurora::before,
+:root.fast #redfin-aurora::after {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #redfin-aurora,
+  #redfin-aurora::before,
+  #redfin-aurora::after {
+    animation: none;
+  }
+}
+
+@keyframes redfin-aurora-drift {
+  from { transform: translate3d(-2.2%, -1.2%, 0) scale(1.04); }
+  to   { transform: translate3d(2.2%, 1.6%, 0) scale(1.13); }
+}
+
+@keyframes redfin-aurora-sway {
+  from { transform: rotate(-8deg) translate3d(-2%, 1.5%, 0) scale(1.15); }
+  to   { transform: rotate(-6deg) translate3d(2%, -2%, 0) scale(1.22); }
+}
+
+@keyframes redfin-aurora-twinkle {
+  from { opacity: 0.38; }
+  to   { opacity: 0.68; }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "aurora",
+  "name": "Aurora",
+  "short_name": "Aurora",
+  "description": "Live animated wallpaper studio. Paints a drifting aurora sky onto the Redfin home screen wallpaper.",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "theme_color": "#04060F",
+  "background_color": "#04060F",
+  "category": "application"
+}
