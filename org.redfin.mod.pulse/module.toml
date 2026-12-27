@@ -1,6 +1,6 @@
 id = "org.redfin.mod.pulse"
 name = "Pulse"
-version = "1.0.0"
+version = "1.0.1"
 kind = "app"
 provides = ["shell.pulse"]
 restart = "never"

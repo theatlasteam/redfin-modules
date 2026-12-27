@@ -14,7 +14,12 @@
  *
  * Everything is feature-detected, following the battery/navbuttons/
  * aurora modules: window.RedfinShell state when the store shell
- * provides it, otherwise the stock shell DOM. The font comes from the
+ * provides it, otherwise the stock shell DOM. Battery/Wi-Fi events are
+ * subscribed on both the bare topic ("battery_changed") and the
+ * namespaced one ("power.battery_changed") with envelope-tolerant
+ * payload unwrapping, because the real gonk services emit service-less
+ * topics that the generated SDK's namespaced subscription misses
+ * (polling at 15s is the further safety net). The font comes from the
  * shell itself (var(--font), Medeo Sans), so no UI kit is needed.
  * Transitions are disabled under the stock Reduce-effects ("fast")
  * profile and for reduced-motion users.
@@ -178,14 +183,62 @@
     paint();
   }
 
+  /* Event payloads arrive in several shapes depending on origin:
+     gonk emits {info: {...}} service-less, the daemon mock emits the
+     struct directly with a service field, and envelopes may nest under
+     data/payload/result. Walk down until a plausible payload appears. */
+  function unwrap(payload) {
+    var cur = payload;
+    var seen = [];
+    for (var i = 0; i < 5 && cur && typeof cur === "object"; i++) {
+      if (cur.level !== undefined || cur.enabled !== undefined ||
+          cur.ssid !== undefined || cur.state !== undefined) return cur;
+      if (seen.indexOf(cur) >= 0) break;
+      seen.push(cur);
+      var next = null;
+      if (cur.info && typeof cur.info === "object") next = cur.info;
+      else if (cur.data && typeof cur.data === "object") next = cur.data;
+      else if (cur.payload && typeof cur.payload === "object") next = cur.payload;
+      else if (cur.result && typeof cur.result === "object") next = cur.result;
+      else if (cur.status && typeof cur.status === "object") next = cur.status;
+      if (!next || next === cur) break;
+      cur = next;
+    }
+    return cur && typeof cur === "object" ? cur : {};
+  }
+
+  /* Subscribe via the core client on both bare and namespaced topics
+     (covers service-less gonk events and daemon-originated ones), with
+     a fallback to the per-service wrapper. Duplicate deliveries are
+     harmless: paintBattery/paintWifi only banner on transitions. */
+  function subscribeAll(nsObj, shortService, eventName, handler) {
+    var core = null;
+    try { core = (window.redfin && window.redfin.core) || window.redfin || null; } catch (_) {}
+    if (core && core !== nsObj && typeof core.on === "function") {
+      [eventName, shortService + "." + eventName].forEach(function (topic) {
+        try {
+          var off = core.on(topic, handler);
+          if (typeof off === "function") unsubscribes.push(off);
+        } catch (_) {}
+      });
+      return;
+    }
+    if (nsObj && typeof nsObj.on === "function") {
+      try {
+        var off2 = nsObj.on(eventName, handler);
+        if (typeof off2 === "function") unsubscribes.push(off2);
+      } catch (_) {}
+    }
+  }
+
   /* --- battery (mirrors the battery module's defensive handling) --- */
   var power = null;
   try { power = window.redfin && window.redfin.power; } catch (_) {}
 
   function paintBattery(payload) {
     if (disposed) return;
-    var info = (payload && payload.info) || payload;
-    var level = info && info.level !== null && info.level !== undefined ? Number(info.level) : NaN;
+    var info = unwrap(payload);
+    var level = info.level !== null && info.level !== undefined ? Number(info.level) : NaN;
     if (!Number.isFinite(level)) return;
     var prevLevel = battery.level;
     var wasCharging = battery.charging;
@@ -224,8 +277,7 @@
 
   function paintWifi(payload, isEvent) {
     if (disposed) return;
-    var info = (payload && payload.info) || payload;
-    if (info && info.status && typeof info.status === "object") info = info.status;
+    var info = unwrap(payload);
     if (!info || typeof info !== "object") return;
     var enabled = info.enabled !== undefined ? !!info.enabled : null;
     if (enabled === null) return;
@@ -347,7 +399,10 @@
     }
   }
 
-  function onVisibility() { render(); }
+  function onVisibility() {
+    render();
+    if (!document.hidden) { pollBattery(); pollWifi(); }
+  }
   function onStorage(event) {
     if (event.key !== SETTINGS_KEY) return;
     settings = loadSettings();
@@ -375,18 +430,8 @@
     delete window.__redfinPulse;
   }
 
-  try {
-    if (power && typeof power.on === "function") {
-      var boff = power.on("battery_changed", paintBattery);
-      if (typeof boff === "function") unsubscribes.push(boff);
-    }
-  } catch (_) {}
-  try {
-    if (wifiSvc && typeof wifiSvc.on === "function") {
-      var woff = wifiSvc.on("status_changed", function (p) { paintWifi(p, true); });
-      if (typeof woff === "function") unsubscribes.push(woff);
-    }
-  } catch (_) {}
+  subscribeAll(power, "power", "battery_changed", paintBattery);
+  subscribeAll(wifiSvc, "wifi", "status_changed", function (p) { paintWifi(p, true); });
 
   pill.addEventListener("click", onClick);
   pill.addEventListener("keydown", onKeydown);
@@ -398,7 +443,7 @@
   readDomState();
   pollBattery();
   pollWifi();
-  batteryTimer = setInterval(pollBattery, 30000);
+  batteryTimer = setInterval(pollBattery, 15000);
   wifiTimer = setInterval(pollWifi, 60000);
   syncBatteryView();
   render();
