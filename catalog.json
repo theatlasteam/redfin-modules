@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "name": "Redfin Module Store",
+  "description": "Official module catalog for Project Redfin. Modules can add web apps and extend system boot functionality.",
+  "updated": "2026-12-27",
+  "base_url": "https://raw.githubusercontent.com/theatlasteam/redfin-modules/main/",
+  "modules": [
+    {
+      "id": "org.redfin.demo.hello",
+      "name": "Hello Store",
+      "version": "1.0.0",
+      "description": "A polished demo web app installed into /data/redfin/apps/hello. Demonstrates app-only modules that need no service executable.",
+      "author": "theatlasteam",
+      "kind": "app",
+      "category": "Demo",
+      "icon": "org.redfin.demo.hello/apps/hello/icon.svg",
+      "apps": [
+        "hello"
+      ],
+      "service": false,
+      "files": [
+        {
+          "path": "org.redfin.demo.hello/module.toml",
+          "sha256": "caab28ebb653e3d099bf5059e9e404ffd3542d42da012987238c4f1769b95b54",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.demo.hello/apps/hello/manifest.webmanifest",
+          "sha256": "5863701a550268043b877265e5203d1fe6b7d8b46db58d79a4abbb22826b135a",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.demo.hello/apps/hello/index.html",
+          "sha256": "aeaf300d15c1838991ee3a16696eed5e6cc1eb5950db390842bca2947ff9e185",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.demo.hello/apps/hello/style.css",
+          "sha256": "12f698b2d9c129ab1ad76d9132c60208d8c2f7bccc7607a830963e139f177807",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.demo.hello/apps/hello/app.js",
+          "sha256": "c9e13c4b3fb0afdb5cf581f3010b0cdc9a9b81eb6ee63a6a79235915dbe3d009",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.demo.hello/apps/hello/icon.svg",
+          "sha256": "e7ab47cba5d56d07647958b6b5d5452d86e0294e0a02419495f4d27c3e517279",
+          "executable": false
+        }
+      ]
+    },
+    {
+      "id": "org.redfin.demo.service",
+      "name": "Boot Marker Service",
+      "version": "1.0.0",
+      "description": "System extension module that writes a harmless boot marker to /run/redfin/demo-service.marker via redfin-init. Takes effect on the next boot.",
+      "author": "theatlasteam",
+      "kind": "extension",
+      "category": "Demo",
+      "icon": null,
+      "apps": [],
+      "service": true,
+      "files": [
+        {
+          "path": "org.redfin.demo.service/module.toml",
+          "sha256": "02189b7cce40197f1ffa5cdcd396bdb7012467b8e0052fc5cf62b896bf533fe2",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.demo.service/marker.sh",
+          "sha256": "14823237129f45499b1e01843b7b3a877d6290d1526bb300d4cff2136d2cc7b7",
+          "executable": true
+        }
+      ]
+    }
+  ]
+}

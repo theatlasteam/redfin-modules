@@ -1,0 +1,8 @@
+id = "org.redfin.demo.hello"
+name = "Hello Store"
+version = "1.0.0"
+kind = "app"
+provides = ["app.hello"]
+restart = "never"
+enabled = true
+priority = 50

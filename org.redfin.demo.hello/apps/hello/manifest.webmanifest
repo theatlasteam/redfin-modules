@@ -1,0 +1,17 @@
+{
+  "id": "hello",
+  "name": "Hello Store",
+  "short_name": "Hello",
+  "description": "A friendly demo app installed from the Redfin module store.",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "theme_color": "#22A0B5",
+  "background_color": "#0A0B0F",
+  "category": "application"
+}

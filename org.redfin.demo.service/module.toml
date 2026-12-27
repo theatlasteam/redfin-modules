@@ -1,0 +1,14 @@
+id = "org.redfin.demo.service"
+name = "Boot Marker Service"
+version = "1.0.0"
+kind = "extension"
+exec = "/data/redfin/modules/org.redfin.demo.service/marker.sh"
+args = ["boot"]
+provides = ["org.redfin.demo.marker"]
+requires = ["org.redfin.bus"]
+restart = "never"
+enabled = true
+priority = 60
+
+[env]
+REDFIN_DEMO_MARKER = "/run/redfin/demo-service.marker"
