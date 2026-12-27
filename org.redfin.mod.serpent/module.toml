@@ -1,0 +1,8 @@
+id = "org.redfin.mod.serpent"
+name = "Serpent"
+version = "1.0.0"
+kind = "app"
+provides = ["app.serpent"]
+restart = "never"
+enabled = true
+priority = 50

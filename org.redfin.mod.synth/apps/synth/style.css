@@ -1,0 +1,222 @@
+:root {
+  --synth-a: #00cfff;
+  --synth-b: #7b61ff;
+  --synth-c: #ff5ec4;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  background:
+    radial-gradient(120% 60% at 82% -8%, rgba(123, 97, 255, 0.2), transparent 58%),
+    radial-gradient(100% 55% at 0% 108%, rgba(0, 207, 255, 0.13), transparent 55%),
+    var(--bg, #000);
+  color: var(--text, #f5f5f7);
+  font-family: var(--font, "Medeo Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root.light body {
+  background:
+    radial-gradient(120% 60% at 82% -8%, rgba(123, 97, 255, 0.14), transparent 58%),
+    linear-gradient(180deg, #f7f8fb, var(--bg, #f2f2f4));
+}
+
+button { font: inherit; color: inherit; }
+
+.synth {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 20px 16px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 4px 0;
+}
+
+.eyebrow {
+  margin: 0 0 3px;
+  color: var(--synth-b);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+:root.light .eyebrow { color: #6a4dff; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(28px, 8.5vw, 36px);
+  font-weight: 450;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.note-display {
+  flex: none;
+  min-width: 74px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: var(--fill, #232326);
+  text-align: center;
+  line-height: 1.15;
+}
+
+.note-display strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.note-display small {
+  color: var(--sub, #98989f);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  background: var(--surface, #141416);
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.08));
+  border-radius: 26px;
+  padding: 8px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.05), 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+.scope-card { padding: 10px 12px; }
+
+#scope {
+  display: block;
+  width: 100%;
+  height: 92px;
+}
+
+.label { color: var(--sub, #98989f); font-size: 13px; }
+
+.control { padding-top: 10px; }
+.control + .control { border-top: 1px solid var(--line, rgba(255, 255, 255, 0.08)); }
+
+.control-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  min-height: 24px;
+  margin-bottom: 6px;
+}
+
+.control-head strong { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* UIKit segmented control: kit.css lays it out; make the active
+   segment obvious even without kit.js's sliding indicator. */
+.seg { margin-top: 2px; }
+.seg button.on {
+  background: var(--fill2, #39393e);
+  color: var(--text, #f5f5f7);
+}
+
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+
+input[type="range"] {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--synth-a);
+  cursor: pointer;
+}
+
+/* ---- keyboard ---- */
+
+.keys {
+  position: relative;
+  display: flex;
+  height: 172px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.1));
+  background: #101013;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.key-white {
+  flex: 1;
+  position: relative;
+  background: linear-gradient(180deg, #fdfdfe, #d8dbe2);
+  border: 0;
+  border-right: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.key-white:last-child { border-right: 0; }
+
+.key-white .key-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 650;
+  color: rgba(20, 20, 28, 0.5);
+  pointer-events: none;
+}
+
+.key-white.active {
+  background: linear-gradient(180deg, #a5ecff, var(--synth-a));
+}
+
+.key-black {
+  position: absolute;
+  top: 0;
+  width: 8.6%;
+  height: 102px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #45454e, #0b0b0e);
+  border: 0;
+  border-radius: 0 0 7px 7px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+  padding: 0;
+  cursor: pointer;
+}
+
+.key-black.active {
+  background: linear-gradient(180deg, var(--synth-c), #a12f7d);
+}
+
+.key-white:active, .key-black:active { filter: brightness(1.08); }
+
+.hint {
+  margin: 0 6px;
+  color: var(--sub, #98989f);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+:root.light .card { box-shadow: 0 12px 30px rgba(22, 32, 55, 0.08); }
+
+@media (prefers-reduced-motion: reduce) {
+  .seg button, .chip { transition: none; }
+}

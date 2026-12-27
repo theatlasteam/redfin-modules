@@ -3,7 +3,8 @@
  *
  * Anchored to the empty centre of the status bar (clock left, status
  * icons right — there is no notch on the target hardware, so the pill
- * floats on its own). Idle it shrinks to a slim capsule with a single
+ * floats on its own). Fully black and borderless in every theme.
+ * Idle it shrinks to a slim capsule with a single
  * dot; events stretch it open with the shell's own overshoot easing
  * token (--ov). Movement is width/height/opacity on one small element,
  * and transitions are disabled under the stock Reduce-effects (.fast)
@@ -28,11 +29,9 @@
   align-items: center;
   padding: 0 12px;
   border-radius: 999px;
-  background: rgba(18, 19, 25, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #000;
+  border: none;
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 6px 20px rgba(0, 0, 0, 0.38);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  backdrop-filter: blur(18px) saturate(1.4);
   color: var(--text, #f5f5f7);
   font-family: var(--font, "Medeo Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
   font-size: 13px;
@@ -203,7 +202,7 @@
 /* tones */
 #redfin-pulse.tone-amber {
   --pulse-ring: #ffb03a;
-  border-color: rgba(255, 176, 58, 0.55);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 14px rgba(255, 176, 58, 0.35);
 }
 
 #redfin-pulse.tone-amber .pulse-title {
@@ -229,31 +228,25 @@
 }
 
 :root.light #redfin-pulse {
-  --pulse-track: rgba(0, 0, 0, 0.12);
-  background: rgba(255, 255, 255, 0.88);
-  border-color: rgba(0, 0, 0, 0.08);
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.7), 0 6px 20px rgba(0, 0, 0, 0.16);
-  color: var(--text, #111114);
-}
-
-:root.light #redfin-pulse::after {
-  background: rgba(0, 0, 0, 0.45);
+  /* The island stays fully black in light mode too, like the real thing. */
+  --pulse-track: rgba(255, 255, 255, 0.18);
+  background: #000;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  color: #f5f5f7;
 }
 
 :root.light #redfin-pulse.tone-amber .pulse-title {
-  color: #b56a00;
+  color: #ffc978;
 }
 
 /* Respect the stock CPU-saver profile and reduced-motion preference. */
 :root.fast #redfin-pulse {
   transition: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  background: rgba(18, 19, 25, 0.94);
+  background: #000;
 }
 
 :root.fast.light #redfin-pulse {
-  background: rgba(255, 255, 255, 0.96);
+  background: #000;
 }
 
 @media (prefers-reduced-motion: reduce) {

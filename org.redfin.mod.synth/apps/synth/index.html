@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#7B61FF">
+<title>Pocket Synth</title>
+<link rel="stylesheet" href="/apps/setup/fonts/medeo.css">
+<link rel="stylesheet" href="/modules/org.redfin.uikit/ui/tokens.css">
+<link rel="stylesheet" href="/modules/org.redfin.uikit/ui/kit.css">
+<script src="/modules/org.redfin.uikit/ui/theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="synth">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Pocket Synth</p>
+      <h1>Play it loud</h1>
+    </div>
+    <div class="note-display" aria-live="polite">
+      <strong id="noteName">—</strong>
+      <small id="noteFreq">tap a key</small>
+    </div>
+  </header>
+
+  <section class="card scope-card" aria-label="Oscilloscope">
+    <canvas id="scope" role="img" aria-label="Live waveform of the sound you are playing"></canvas>
+  </section>
+
+  <section class="card" aria-label="Synthesizer controls">
+    <div class="control">
+      <div class="control-head"><span class="label">Waveform</span></div>
+      <div class="seg" id="waveSeg" role="group" aria-label="Waveform" style="--n:4">
+        <button type="button" data-wave="sine">Sine</button>
+        <button type="button" data-wave="triangle">Tri</button>
+        <button type="button" data-wave="sawtooth">Saw</button>
+        <button type="button" data-wave="square">Squ</button>
+      </div>
+    </div>
+    <div class="control">
+      <div class="control-head"><span class="label">Presets</span></div>
+      <div class="presets" id="presetRow" role="group" aria-label="Presets">
+        <button type="button" class="chip" data-preset="pluck" aria-pressed="false">Pluck</button>
+        <button type="button" class="chip" data-preset="pad" aria-pressed="false">Pad</button>
+        <button type="button" class="chip" data-preset="bass" aria-pressed="false">Bass</button>
+        <button type="button" class="chip" data-preset="lead" aria-pressed="false">Lead</button>
+      </div>
+    </div>
+    <div class="control">
+      <div class="control-head"><span class="label">Cutoff</span><strong id="cutoffVal">2.4 kHz</strong></div>
+      <input type="range" id="cutoff" min="0" max="100" step="1" value="62" aria-label="Filter cutoff">
+    </div>
+    <div class="control">
+      <div class="control-head"><span class="label">Resonance</span><strong id="resVal">6.0</strong></div>
+      <input type="range" id="resonance" min="0" max="100" step="1" value="34" aria-label="Filter resonance">
+    </div>
+    <div class="control">
+      <div class="control-head"><span class="label">Glide</span><strong id="glideVal">40 ms</strong></div>
+      <input type="range" id="glide" min="0" max="100" step="1" value="16" aria-label="Glide time">
+    </div>
+    <div class="control">
+      <div class="control-head"><span class="label">Volume</span><strong id="volVal">70%</strong></div>
+      <input type="range" id="volume" min="0" max="100" step="1" value="70" aria-label="Volume">
+    </div>
+    <div class="control">
+      <div class="control-head"><span class="label">Octave</span></div>
+      <div class="seg" id="octSeg" role="group" aria-label="Octave shift" style="--n:3">
+        <button type="button" data-oct="-1">−1</button>
+        <button type="button" data-oct="0">0</button>
+        <button type="button" data-oct="1">+1</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Keyboard">
+    <div class="keys" id="keys"></div>
+  </section>
+
+  <p class="hint">Slide across the keys to glissando. Twist the cutoff while holding a note — it bites. Settings save on this device.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

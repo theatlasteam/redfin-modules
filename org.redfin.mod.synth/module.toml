@@ -1,0 +1,8 @@
+id = "org.redfin.mod.synth"
+name = "Pocket Synth"
+version = "1.0.0"
+kind = "app"
+provides = ["app.synth"]
+restart = "never"
+enabled = true
+priority = 50

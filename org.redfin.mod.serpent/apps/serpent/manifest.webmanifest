@@ -1,0 +1,17 @@
+{
+  "id": "serpent",
+  "name": "Serpent",
+  "short_name": "Serpent",
+  "description": "Neon snake. Swipe or use the pad, eat the orbs, beat your best.",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "theme_color": "#2EE6A8",
+  "background_color": "#04070A",
+  "category": "application"
+}
