@@ -49,6 +49,16 @@ org.redfin.mod.focus/                # app module
     app.js
     style.css
     icon.svg
+org.redfin.mod.aurora/               # app + shell extension
+  module.toml
+  shell.js                           # animated layer injected into #wall
+  shell.css
+  apps/aurora/
+    manifest.webmanifest
+    index.html
+    app.js                           # live canvas preview + studio controls
+    style.css
+    icon.svg
 ```
 
 ## Catalog format
@@ -112,6 +122,10 @@ Shows the numeric battery percentage next to the status bar battery icon and in 
 ### `org.redfin.mod.focus` — Focus Timer (`kind = "app"`, web app)
 
 Installs the standalone `focus` app under `/data/redfin/apps/focus/`. A polished Pomodoro timer with 25-minute focus / 5-minute break presets, start/pause/reset/switch controls, a progress ring, and daily completed-session tracking persisted in `localStorage`. Works entirely offline with no external requests.
+
+### `org.redfin.mod.aurora` — Aurora Live Wallpaper (`kind = "app"`, shell extension + app)
+
+The first module that combines both extension points. The shell extension injects a drifting aurora sky into the shell wallpaper (`#wall`), and the companion `aurora` app is a wallpaper studio: a live canvas preview you can stir with a drag (or arrow keys), five palettes (Aurora, Ember, Abyss, Sakura, Ultraviolet), and drift-speed, glow, starfield, and motion controls. Applying writes the shared same-origin `redfin.aurora.v1` key in `localStorage`, so the shell layer updates instantly via `storage` events (with a best-effort `redfin:aurora` postMessage to the shell window). The animation is transform-only and pauses while an app or the lock screen covers the wallpaper, while the document is hidden, on low battery (≤20% and unplugged), in the stock Reduce-effects (`fast`) profile, and for reduced-motion users; it honours the shell's animation-speed preference too. Uses `window.RedfinShell` state events when the store shell provides them and otherwise observes the stock shell DOM (`#device.app-active`, `#lock`). Works entirely offline.
 
 ## Shell extension contract
 

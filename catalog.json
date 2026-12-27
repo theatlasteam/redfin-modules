@@ -178,6 +178,62 @@
           "executable": false
         }
       ]
+    },
+    {
+      "id": "org.redfin.mod.aurora",
+      "name": "Aurora Live Wallpaper",
+      "version": "1.0.0",
+      "description": "A living aurora sky for the Redfin home screen, with a companion studio app to pick a palette and tune drift, glow, stars, and motion.",
+      "author": "theatlasteam",
+      "kind": "app",
+      "category": "Shell",
+      "icon": "org.redfin.mod.aurora/apps/aurora/icon.svg",
+      "apps": [
+        "aurora"
+      ],
+      "service": false,
+      "files": [
+        {
+          "path": "org.redfin.mod.aurora/module.toml",
+          "sha256": "4b816e535ce6c21c32323a6fc9a4a0329fa796e08b68c76a9f4b879e43c6b68a",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.aurora/shell.css",
+          "sha256": "faa3dfa3b0b927d9392058bf2917f0dc98f7eb1b8111fad133ffb55a3fd89d6c",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.aurora/shell.js",
+          "sha256": "19dcaded9c76f036e44b80fa204597ad90117436c5ed1307d5ba4cc245263fa1",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.aurora/apps/aurora/app.js",
+          "sha256": "02c8cc7067377ccd5e77fc963ff7357330e92aa5d6e71584fef6ba392e4dee71",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.aurora/apps/aurora/icon.svg",
+          "sha256": "be2ff2a3d68a005fa284c554682f531efd597a1ba7be950d92c277b91c3db096",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.aurora/apps/aurora/index.html",
+          "sha256": "f03427f1076f267eab41ddeacb90e16b3e98b5a0c6db329a413cbdf0c69dea15",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.aurora/apps/aurora/manifest.webmanifest",
+          "sha256": "acfd49101bd0ceb9ecf8451ec7ba4eaccdd83631936f438cdfe335cd748bb5b1",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.aurora/apps/aurora/style.css",
+          "sha256": "1cd979e20c0e4546e97c14d372703c858b97540e7af94659e78514f8fa8c19f2",
+          "executable": false
+        }
+      ]
     }
   ]
 }

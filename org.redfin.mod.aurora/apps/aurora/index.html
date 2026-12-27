@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#04060F">
+<title>Aurora</title>
+<link rel="stylesheet" href="/apps/system/tokens.css">
+<script src="/apps/system/theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="aurora">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Aurora</p>
+      <h1>Live Wallpaper</h1>
+    </div>
+    <div class="applied" id="appliedChip" aria-live="polite">
+      <i id="appliedDot"></i>
+      <span>
+        <strong id="appliedName">Aurora</strong>
+        <small>on home screen</small>
+      </span>
+    </div>
+  </header>
+
+  <section class="preview" aria-label="Wallpaper preview">
+    <canvas id="sky" tabindex="0" role="img" aria-label="Animated aurora sky preview. Drag, or use the arrow keys, to stir the sky."></canvas>
+    <button type="button" id="motionBtn" class="round float-btn" aria-label="Pause animation" title="Pause animation"></button>
+    <span class="preview-label" id="previewLabel">Aurora</span>
+    <span class="stir-hint" id="stirHint">Drag to stir the sky</span>
+  </section>
+
+  <section aria-label="Sky palette">
+    <div class="section-head">
+      <span class="label">Sky</span>
+      <strong id="paletteName">Aurora</strong>
+    </div>
+    <div class="swatches" id="swatches" role="group" aria-label="Palette"></div>
+  </section>
+
+  <section class="card" aria-label="Wallpaper settings">
+    <div class="control">
+      <div class="control-head">
+        <span class="label">Drift speed</span>
+        <strong id="speedVal">1×</strong>
+      </div>
+      <input type="range" id="speed" min="0" max="2" step="0.05" value="1" aria-label="Drift speed">
+    </div>
+    <div class="control">
+      <div class="control-head">
+        <span class="label">Glow</span>
+        <strong id="glowVal">60%</strong>
+      </div>
+      <input type="range" id="glow" min="0" max="100" step="1" value="60" aria-label="Glow intensity">
+    </div>
+    <div class="stat">
+      <span class="label">Stars</span>
+      <button type="button" id="starsSwitch" class="switch" role="switch" aria-checked="true" aria-label="Show stars"><i></i></button>
+    </div>
+    <div class="stat">
+      <span class="label">Animate</span>
+      <button type="button" id="motionSwitch" class="switch" role="switch" aria-checked="true" aria-label="Animate wallpaper"><i></i></button>
+    </div>
+  </section>
+
+  <button type="button" id="apply" class="apply-btn">Set as home wallpaper</button>
+
+  <p class="hint">Applying paints the aurora across your home screen. It pauses itself while an app or the lock screen is open, on low battery, and whenever Reduce effects is on (Settings &rarr; Display). Everything stays on this device.</p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
