@@ -263,6 +263,98 @@
           "executable": false
         }
       ]
+    },
+    {
+      "id": "org.redfin.mod.synth",
+      "name": "Pocket Synth",
+      "version": "1.0.0",
+      "description": "A playable pocket synthesizer with a touch keyboard, waveform/cutoff/glide controls, presets and a live oscilloscope. Works entirely offline.",
+      "author": "theatlasteam",
+      "kind": "app",
+      "category": "Music",
+      "icon": "org.redfin.mod.synth/apps/synth/icon.svg",
+      "apps": [
+        "synth"
+      ],
+      "service": false,
+      "files": [
+        {
+          "path": "org.redfin.mod.synth/module.toml",
+          "sha256": "a4d98456538ab76012f52d7a658be2baff9d969c300d8103b12cbbe681b1e931",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.synth/apps/synth/app.js",
+          "sha256": "75d304603928159abb4a9d92fbcd9218879f81a05cade601c76fbb7a8fdfe6b5",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.synth/apps/synth/icon.svg",
+          "sha256": "4fe36037b1a6b63c150bd3afabf2b82caf6e3595bd545fb1bb5063ee81d82a23",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.synth/apps/synth/index.html",
+          "sha256": "3927d52318ec87f41fe82e16c100851417d81bd9dfc28b5e9801fcbd7b0bdb30",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.synth/apps/synth/manifest.webmanifest",
+          "sha256": "76e75a96b5d75228458e99b486f0c53cd02b999474573b28c3a24394e015a6cd",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.synth/apps/synth/style.css",
+          "sha256": "a81d9c442eae4a68ed388bf0c2bb7d0495b041f075e83dff05d8d5ffd5848a86",
+          "executable": false
+        }
+      ]
+    },
+    {
+      "id": "org.redfin.mod.serpent",
+      "name": "Serpent",
+      "version": "1.0.0",
+      "description": "Neon snake: swipe, tap the pad, or use arrow keys to steer, eat orbs, grab timed star bonuses, and beat your best score.",
+      "author": "theatlasteam",
+      "kind": "app",
+      "category": "Games",
+      "icon": "org.redfin.mod.serpent/apps/serpent/icon.svg",
+      "apps": [
+        "serpent"
+      ],
+      "service": false,
+      "files": [
+        {
+          "path": "org.redfin.mod.serpent/module.toml",
+          "sha256": "52feb8a2f4954d2b26ebcb4c585e13f88ac32b1e70a8998b90d4b611fc7651eb",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.serpent/apps/serpent/app.js",
+          "sha256": "fa33137b59359ad7a9014720d9524fa5fad354f1b3cf8228ba583568db624476",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.serpent/apps/serpent/icon.svg",
+          "sha256": "41898e6058b0aa3cb28ea906fa93e11d39d9c59a73cfcdd8716f18d109c39769",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.serpent/apps/serpent/index.html",
+          "sha256": "d7366587155878b294cb764a71f23be8463aa9dd47f64e78aa61feac8caa8495",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.serpent/apps/serpent/manifest.webmanifest",
+          "sha256": "a00f874d5bcd863d65352f70ea2e4ddfd4efc7f60b43d13cf960fd38108096c5",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.serpent/apps/serpent/style.css",
+          "sha256": "824bef4e8ac488be8be7cc2b2d0a0bedd9df77409a65a342aa010597a54eb0d3",
+          "executable": false
+        }
+      ]
     }
   ]
 }

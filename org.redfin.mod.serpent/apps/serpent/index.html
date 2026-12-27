@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#2EE6A8">
+<title>Serpent</title>
+<link rel="stylesheet" href="/apps/setup/fonts/medeo.css">
+<link rel="stylesheet" href="/modules/org.redfin.uikit/ui/tokens.css">
+<link rel="stylesheet" href="/modules/org.redfin.uikit/ui/kit.css">
+<script src="/modules/org.redfin.uikit/ui/theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="serpent">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Serpent</p>
+      <h1>Neon snake</h1>
+    </div>
+    <button type="button" id="pauseBtn" class="round" aria-label="Pause game" title="Pause"></button>
+  </header>
+
+  <section class="hud" aria-label="Score">
+    <div class="hud-stat">
+      <strong id="score">0</strong>
+      <small>score</small>
+    </div>
+    <div class="hud-stat">
+      <strong id="best">0</strong>
+      <small>best</small>
+    </div>
+    <div class="hud-stat">
+      <strong id="length">4</strong>
+      <small>length</small>
+    </div>
+  </section>
+
+  <section class="board-wrap" aria-label="Game board">
+    <canvas id="board" tabindex="0" role="img" aria-label="Snake game board. Swipe, use the pad, or arrow keys to steer."></canvas>
+    <div class="overlay" id="overlay">
+      <h2 id="ovTitle">Serpent</h2>
+      <p id="ovText">Eat the orbs. Dodge yourself. Chase the star.</p>
+      <button type="button" id="ovBtn" class="btn pri wide">Start</button>
+    </div>
+  </section>
+
+  <section class="pad" aria-label="Direction pad">
+    <span></span>
+    <button type="button" class="btn sq pad-btn" data-dir="up" aria-label="Move up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+    <span></span>
+    <button type="button" class="btn sq pad-btn" data-dir="left" aria-label="Move left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="btn sq pad-btn" data-dir="down" aria-label="Move down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+    <button type="button" class="btn sq pad-btn" data-dir="right" aria-label="Move right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </section>
+
+  <p class="hint">Swipe the board, tap the pad, or use arrow keys. Star orbs are worth triple — grab them fast.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -64,6 +64,23 @@ org.redfin.mod.pulse/                # shell extension only
   module.toml
   shell.js                           # notch-free activity pill in the status bar
   shell.css
+
+org.redfin.mod.synth/                # app module (UIKit)
+  module.toml
+  apps/synth/
+    manifest.webmanifest
+    index.html
+    app.js                           # WebAudio synth + oscilloscope
+    style.css
+    icon.svg
+org.redfin.mod.serpent/              # app module (UIKit)
+  module.toml
+  apps/serpent/
+    manifest.webmanifest
+    index.html
+    app.js                           # neon snake game
+    style.css
+    icon.svg
 ```
 
 ## Catalog format
@@ -136,6 +153,14 @@ The first module that combines both extension points. The shell extension inject
 
 A Dynamic-Island-style activity pill designed for notch-less hardware: instead of faking a camera cutout, it floats in the empty centre of the status bar (between the clock and the status icons) as a slim capsule, and stretches open for events — charging (with a fill ring and a persistent compact percentage), low battery, Wi-Fi connect/disconnect, and torch / Do Not Disturb changes observed from the stock shell's `#stFlags` indicators. Tapping it expands a detail line (battery voltage/temperature/technology, network name). Reads `redfin.power` (`getBattery`, `battery_changed`) and `redfin.wifi` (`getStatus`, `status_changed`) defensively, honours the `redfin.pulse.v1` settings key in `localStorage`, hides on the lock screen, and disables its transitions under the stock Reduce-effects (`fast`) profile and `prefers-reduced-motion`. Inherits the shell's `--font` (Medeo Sans), so it needs no UI kit or companion app.
 
+
+### `org.redfin.mod.synth` — Pocket Synth (`kind = "app"`, web app)
+
+Installs the standalone `synth` app under `/data/redfin/apps/synth/`, built on the shared UI kit (`/modules/org.redfin.uikit/ui/tokens.css` + `kit.css` + `theme.js`). A playable WebAudio synthesizer: a touch keyboard (one octave plus C, multi-touch with slide-to-glissando), waveform segmented control, log-scale cutoff and resonance sliders driving a shared lowpass filter, glide, volume, octave shift, four presets (Pluck, Pad, Bass, Lead), and a live oscilloscope. Settings persist in `localStorage`. Works entirely offline; degrades to a note-name keyboard when WebAudio is unavailable.
+
+### `org.redfin.mod.serpent` — Serpent (`kind = "app"`, web app)
+
+Installs the standalone `serpent` app under `/data/redfin/apps/serpent/`, built on the shared UI kit. A neon snake game on canvas: swipe the board, tap the direction pad, or use arrow keys/WASD; eating orbs grows the snake and speeds it up, and every fourth orb spawns a timed star bonus worth triple. Score HUD, pause, game-over sheet, and best-score persistence in `localStorage`. Works entirely offline.
 
 ## Shared UI Kit module
 
