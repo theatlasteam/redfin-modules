@@ -234,6 +234,35 @@
           "executable": false
         }
       ]
+    },
+    {
+      "id": "org.redfin.mod.pulse",
+      "name": "Pulse",
+      "version": "1.0.0",
+      "description": "A Dynamic-Island-style activity pill for notch-less hardware: floats in the centre of the status bar and stretches open for charging, low battery, Wi-Fi, torch and Do Not Disturb events.",
+      "author": "theatlasteam",
+      "kind": "app",
+      "category": "Shell",
+      "icon": null,
+      "apps": [],
+      "service": false,
+      "files": [
+        {
+          "path": "org.redfin.mod.pulse/module.toml",
+          "sha256": "b797c49a4bba860e3774c81dc73946d570d931ca74143ff9d67fac116afd5280",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.pulse/shell.css",
+          "sha256": "91b807cda0194029dead94af14a5771555fe12c1afe267ff04463f6b68fd65dc",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.pulse/shell.js",
+          "sha256": "575514f75aed394c45c787d2443f9f7a7dce5dc57d161b6dcbbdcd2d12f4480f",
+          "executable": false
+        }
+      ]
     }
   ]
 }

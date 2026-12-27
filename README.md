@@ -59,6 +59,11 @@ org.redfin.mod.aurora/               # app + shell extension
     app.js                           # live canvas preview + studio controls
     style.css
     icon.svg
+
+org.redfin.mod.pulse/                # shell extension only
+  module.toml
+  shell.js                           # notch-free activity pill in the status bar
+  shell.css
 ```
 
 ## Catalog format
@@ -126,6 +131,10 @@ Installs the standalone `focus` app under `/data/redfin/apps/focus/`. A polished
 ### `org.redfin.mod.aurora` — Aurora Live Wallpaper (`kind = "app"`, shell extension + app)
 
 The first module that combines both extension points. The shell extension injects a drifting aurora sky into the shell wallpaper (`#wall`), and the companion `aurora` app is a wallpaper studio: a live canvas preview you can stir with a drag (or arrow keys), five palettes (Aurora, Ember, Abyss, Sakura, Ultraviolet), and drift-speed, glow, starfield, and motion controls. Applying writes the shared same-origin `redfin.aurora.v1` key in `localStorage`, so the shell layer updates instantly via `storage` events (with a best-effort `redfin:aurora` postMessage to the shell window). The animation is transform-only and pauses while an app or the lock screen covers the wallpaper, while the document is hidden, on low battery (≤20% and unplugged), in the stock Reduce-effects (`fast`) profile, and for reduced-motion users; it honours the shell's animation-speed preference too. Uses `window.RedfinShell` state events when the store shell provides them and otherwise observes the stock shell DOM (`#device.app-active`, `#lock`). Works entirely offline.
+
+### `org.redfin.mod.pulse` — Pulse (`kind = "app"`, shell extension)
+
+A Dynamic-Island-style activity pill designed for notch-less hardware: instead of faking a camera cutout, it floats in the empty centre of the status bar (between the clock and the status icons) as a slim capsule, and stretches open for events — charging (with a fill ring and a persistent compact percentage), low battery, Wi-Fi connect/disconnect, and torch / Do Not Disturb changes observed from the stock shell's `#stFlags` indicators. Tapping it expands a detail line (battery voltage/temperature/technology, network name). Reads `redfin.power` (`getBattery`, `battery_changed`) and `redfin.wifi` (`getStatus`, `status_changed`) defensively, honours the `redfin.pulse.v1` settings key in `localStorage`, hides on the lock screen, and disables its transitions under the stock Reduce-effects (`fast`) profile and `prefers-reduced-motion`. Inherits the shell's `--font` (Medeo Sans), so it needs no UI kit or companion app.
 
 ## Shell extension contract
 
