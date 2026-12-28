@@ -1,0 +1,17 @@
+{
+  "id": "proxy",
+  "name": "Proxy",
+  "short_name": "Proxy",
+  "description": "Import subscriptions and share links, manage proxy profiles, and tunnel all traffic through sing-box (TUN).",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "theme_color": "#E11D48",
+  "background_color": "#000000",
+  "category": "application"
+}

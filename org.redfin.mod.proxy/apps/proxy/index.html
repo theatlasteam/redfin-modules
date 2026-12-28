@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#E11D48">
+<title>Proxy</title>
+<link rel="stylesheet" href="/apps/setup/fonts/medeo.css">
+<link rel="stylesheet" href="/modules/org.redfin.uikit/ui/tokens.css">
+<link rel="stylesheet" href="/modules/org.redfin.uikit/ui/kit.css">
+<script src="/modules/org.redfin.uikit/ui/theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="proxy">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Proxy</p>
+      <h1>sing-box TUN</h1>
+    </div>
+    <div class="status-wrap" aria-live="polite">
+      <span id="statusDot" class="dot" data-state="unknown"></span>
+      <span id="statusText">Checking supervisor…</span>
+    </div>
+  </header>
+
+  <section class="panel">
+    <button id="connectBtn" class="btn pri wide" type="button">Connect</button>
+    <div class="row gap btnrow">
+      <button id="scanBtn" class="btn" type="button">Scan QR</button>
+      <button id="sampleBtn" class="btn plain" type="button">Load samples</button>
+      <button id="logBtn" class="btn plain" type="button">Refresh log</button>
+    </div>
+    <p id="hint" class="hint">Profiles live on this device. Connect generates a sing-box TUN config and hands it to the local supervisor service.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Import</h2>
+    <div class="row gap">
+      <input id="subUrl" class="kit-input grow" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Subscription URL — https://example.com/sub">
+      <button id="subBtn" class="btn" type="button">Import</button>
+    </div>
+    <textarea id="pasteBox" class="kit-input area" rows="4" spellcheck="false" placeholder="Paste share links, one per line: vless://… / vmess://… / trojan://… / ss://… / hysteria2://…"></textarea>
+    <div class="row gap">
+      <button id="addBtn" class="btn pri" type="button">Add links</button>
+      <button id="clearBtn" class="btn plain" type="button">Clear all</button>
+    </div>
+    <p id="importMsg" class="hint" aria-live="polite"></p>
+  </section>
+
+  <section class="panel">
+    <div class="row between">
+      <h2>Profiles</h2>
+      <span id="count" class="hint"></span>
+    </div>
+    <div id="list" class="list"></div>
+    <p id="emptyMsg" class="hint">No profiles yet. Import a subscription URL or paste a share link above — sample links are one tap away if you just want to look around.</p>
+  </section>
+
+  <details class="panel">
+    <summary>Generated sing-box config</summary>
+    <pre id="configPreview" class="code"></pre>
+  </details>
+
+  <details class="panel">
+    <summary>sing-box log</summary>
+    <pre id="logView" class="code">Nothing yet — connect a profile and the log will show up here.</pre>
+  </details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
