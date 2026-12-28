@@ -1,74 +1,53 @@
-/* Proxy — Throne-style profile manager on UIKit tokens. */
+/* Proxy — mobile-first, one-thumb layout on UIKit tokens.
+   Sticky bottom Connect dock, tabbed sections, large tap targets. */
 .proxy {
-  max-width: 760px;
+  max-width: 560px;
   margin: 0 auto;
-  padding: 20px 16px 40px;
+  padding: 16px 14px 118px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   color: var(--text);
   font-family: var(--font);
 }
 
 .proxy .top {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 4px 2px 0;
+  gap: 10px;
+  padding: 2px 2px 0;
 }
 
-.proxy .eyebrow {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
+.proxy .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.proxy .brand-icon { width: 40px; height: 40px; border-radius: 11px; flex: 0 0 auto; }
+.proxy .brand h1 { margin: 0; font-size: 24px; line-height: 1.1; letter-spacing: -0.01em; }
+.proxy .brand .sub { margin: 1px 0 0; font-size: 13px; color: var(--sub); }
 
-.proxy h1 {
-  margin: 2px 0 0;
-  font-size: 30px;
-  letter-spacing: -0.01em;
-}
-
-.proxy h2 {
-  margin: 0 0 10px;
-  font-size: 17px;
-}
-
-.proxy .panel {
-  background: var(--surface);
-  border-radius: 18px;
-  padding: 16px;
-}
-
-.proxy .panel summary {
-  font-weight: 700;
-  font-size: 15px;
-  cursor: pointer;
-  padding: 2px 0;
-}
-
-.proxy .status-wrap {
+.proxy .status-pill {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
   font-size: 13px;
-  color: var(--sub);
-  text-align: right;
-  max-width: 55%;
+  font-weight: 700;
+  cursor: pointer;
+  flex: 0 0 auto;
 }
 
 .proxy .dot {
-  flex: 0 0 auto;
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: var(--fill2);
+  flex: 0 0 auto;
 }
-
 .proxy .dot[data-state="on"] { background: #34c759; box-shadow: 0 0 10px rgba(52, 199, 89, 0.7); }
 .proxy .dot[data-state="off"] { background: var(--fill2); }
 .proxy .dot[data-state="downloading"] { background: var(--accent); animation: proxypulse 1.1s ease-in-out infinite; }
@@ -79,58 +58,166 @@
   50% { opacity: 0.35; }
 }
 
+.proxy .panel {
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.proxy h2 { margin: 0 0 6px; font-size: 17px; }
+.proxy .top-hint { margin: 0 0 12px; }
+
+.proxy .current .label {
+  margin: 0 0 3px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--sub);
+}
+.proxy .current-name {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.proxy .current-addr {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--sub);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  overflow-wrap: anywhere;
+}
+
+.proxy .notice {
+  margin: 0;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: var(--fill);
+  border-left: 4px solid var(--accent);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.proxy .notice[data-kind="ok"] { border-left-color: #34c759; }
+.proxy .notice[data-kind="err"] { border-left-color: #ff453a; }
+.proxy .notice[data-kind="warn"] { border-left-color: #ff9f0a; }
+.proxy .notice[hidden] { display: none; }
+
+.proxy .seg {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--fill);
+}
+.proxy .seg-btn {
+  flex: 1 1 0;
+  min-height: 48px;
+  padding: 11px 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sub);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.proxy .seg-btn.on { background: var(--fill2); color: var(--text); }
+
+.proxy .tabpane { display: flex; flex-direction: column; gap: 12px; }
+.proxy .tabpane[hidden] { display: none !important; }
+.proxy .tabhead h2 { margin: 0; }
+
 .proxy .row { display: flex; align-items: center; }
 .proxy .row.gap { gap: 8px; }
 .proxy .row.between { justify-content: space-between; }
-.proxy .grow { flex: 1 1 auto; min-width: 0; }
-.proxy .btnrow { margin-top: 10px; flex-wrap: wrap; }
+.proxy .row.center { justify-content: center; }
+.proxy .row-end { margin: 4px 0 0; text-align: right; }
+
+.proxy .hint {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sub);
+}
+.proxy .current .hint { margin-top: 8px; }
+.proxy .current .hint:empty { display: none; }
+
+.proxy .filter {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  font-size: 15px;
+}
+.proxy .filter[hidden] { display: none; }
+
+.proxy .grow-field { width: 100%; box-sizing: border-box; min-height: 50px; font-size: 15px; }
 
 .proxy .area {
   width: 100%;
   box-sizing: border-box;
-  margin-top: 10px;
-  min-height: 92px;
+  min-height: 118px;
   resize: vertical;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 12px;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
-.proxy .hint {
-  margin: 10px 0 0;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--sub);
+.proxy .bigbtn {
+  min-height: 52px;
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+
+.proxy .btn.small { min-height: 40px; padding: 8px 14px; font-size: 13px; }
 
 .proxy .list { display: flex; flex-direction: column; gap: 8px; }
 
 .proxy .profile {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
   box-sizing: border-box;
+  min-height: 68px;
   text-align: left;
   background: var(--fill);
   color: var(--text);
   border: 2px solid transparent;
-  border-radius: 14px;
-  padding: 12px;
+  border-radius: 16px;
+  padding: 13px 14px;
   cursor: pointer;
   font-family: inherit;
 }
 
 .proxy .profile.selected { border-color: var(--accent); background: var(--fill2); }
 
+.proxy .sel-dot {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--sub);
+  box-sizing: border-box;
+}
+.proxy .profile.selected .sel-dot {
+  border-color: var(--accent);
+  background: radial-gradient(circle at center, var(--accent) 0 5px, transparent 6px);
+}
+
 .proxy .profile .meta { flex: 1 1 auto; min-width: 0; }
 .proxy .profile .name {
   display: block;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 .proxy .profile .addr {
   display: block;
@@ -148,7 +235,7 @@
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  padding: 4px 7px;
+  padding: 5px 8px;
   border-radius: 999px;
   background: rgba(62, 130, 247, 0.18);
   color: var(--accent);
@@ -164,20 +251,33 @@
 .proxy .del {
   flex: 0 0 auto;
   border: 0;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: transparent;
   color: var(--sub);
-  font-size: 18px;
+  font-size: 22px;
   line-height: 1;
   cursor: pointer;
 }
 .proxy .del:active { background: var(--fill2); color: #ff453a; }
 
+.proxy .empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 26px 12px 8px;
+}
+.proxy .empty-title { margin: 0; font-size: 19px; font-weight: 700; }
+.proxy .empty .hint { margin: 0; max-width: 420px; }
+.proxy .empty[hidden] { display: none; }
+.proxy .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; }
+
 .proxy .code {
   margin: 12px 0 2px;
-  max-height: 320px;
+  max-height: 300px;
   overflow: auto;
   background: #000;
   color: #d7d7db;
@@ -186,10 +286,39 @@
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 11px;
   line-height: 1.5;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
-.proxy details .code { margin-top: 12px; }
+.proxy .dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  border-top: 1px solid var(--fill2);
+}
+
+.proxy .dock .connect {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 560px;
+  min-height: 56px;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ff5e3a, #e11d48);
+  color: #fff;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.proxy .dock .connect:disabled { opacity: 0.55; }
 
 @media (prefers-reduced-motion: reduce) {
   .proxy .dot[data-state="downloading"] { animation: none; }

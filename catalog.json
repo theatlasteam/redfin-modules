@@ -359,7 +359,7 @@
     {
       "id": "org.redfin.mod.proxy",
       "name": "Proxy",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Throne-style proxy client: import subscriptions and share links, manage profiles, and tunnel all traffic through sing-box (TUN) via a local supervisor service.",
       "author": "theatlasteam",
       "kind": "app",
@@ -372,12 +372,12 @@
       "files": [
         {
           "path": "org.redfin.mod.proxy/module.toml",
-          "sha256": "016bba8d6342b26814d568badd0b76b70dfbabc14083ad1c04331db0f4a709c9",
+          "sha256": "78fd16bea4a4136f3fcc172daacd7b44161929178fd327f85a044e2ca857975b",
           "executable": false
         },
         {
           "path": "org.redfin.mod.proxy/apps/proxy/app.js",
-          "sha256": "8737319f9acbf40b37292f1dea8b8df3ae2905eb4c3b1893c782e649af3a58da",
+          "sha256": "f55d644091de2ef2975193966b9d3e8938cdb85906beb1b0256a338bb5bd929f",
           "executable": false
         },
         {
@@ -387,7 +387,7 @@
         },
         {
           "path": "org.redfin.mod.proxy/apps/proxy/index.html",
-          "sha256": "12fb647bd8700c966194a8756acef155196025a7b2cadfc83f0d65d2035eae7e",
+          "sha256": "c78b1d64c772ef5b71f45fce8cde47985722bae953e8e85d3e73c0eb3e5915e7",
           "executable": false
         },
         {
@@ -397,7 +397,7 @@
         },
         {
           "path": "org.redfin.mod.proxy/apps/proxy/style.css",
-          "sha256": "54c964d10ce81a6d48cdca6340372588340b5737d442510589d78e8eaea7f32f",
+          "sha256": "45a04c91edcc9012a4f58c2937af417bbd0d4ae5c11f7d4848ea74ad8046f158",
           "executable": false
         },
         {

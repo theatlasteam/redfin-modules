@@ -1,6 +1,6 @@
 id = "org.redfin.mod.proxy"
 name = "Proxy"
-version = "0.1.0"
+version = "0.1.1"
 kind = "app"
 exec = "/data/redfin/modules/org.redfin.mod.proxy/binaries/proxy-supervisor"
 args = [
