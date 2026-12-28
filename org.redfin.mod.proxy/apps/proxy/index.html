@@ -14,58 +14,100 @@
 <body>
 <main class="proxy">
   <header class="top">
-    <div>
-      <p class="eyebrow">Proxy</p>
-      <h1>sing-box TUN</h1>
+    <div class="brand">
+      <img class="brand-icon" src="icon.svg" alt="">
+      <div>
+        <h1>Proxy</h1>
+        <p class="sub">sing-box TUN</p>
+      </div>
     </div>
-    <div class="status-wrap" aria-live="polite">
+    <button id="statusPill" class="status-pill" type="button" aria-live="polite">
       <span id="statusDot" class="dot" data-state="unknown"></span>
-      <span id="statusText">Checking supervisor…</span>
-    </div>
+      <span id="statusText">Checking…</span>
+    </button>
   </header>
 
-  <section class="panel">
-    <button id="connectBtn" class="btn pri wide" type="button">Connect</button>
-    <div class="row gap btnrow">
-      <button id="scanBtn" class="btn" type="button">Scan QR</button>
-      <button id="sampleBtn" class="btn plain" type="button">Load samples</button>
-      <button id="logBtn" class="btn plain" type="button">Refresh log</button>
-    </div>
-    <p id="hint" class="hint">Profiles live on this device. Connect generates a sing-box TUN config and hands it to the local supervisor service.</p>
+  <section class="current panel">
+    <p class="label">Current profile</p>
+    <p id="currentName" class="current-name">No profile selected</p>
+    <p id="currentAddr" class="current-addr">Import a subscription or paste a share link to get started.</p>
+    <p id="currentHint" class="hint"></p>
   </section>
 
-  <section class="panel">
-    <h2>Import</h2>
-    <div class="row gap">
-      <input id="subUrl" class="kit-input grow" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Subscription URL — https://example.com/sub">
-      <button id="subBtn" class="btn" type="button">Import</button>
-    </div>
-    <textarea id="pasteBox" class="kit-input area" rows="4" spellcheck="false" placeholder="Paste share links, one per line: vless://… / vmess://… / trojan://… / ss://… / hysteria2://…"></textarea>
-    <div class="row gap">
-      <button id="addBtn" class="btn pri" type="button">Add links</button>
-      <button id="clearBtn" class="btn plain" type="button">Clear all</button>
-    </div>
-    <p id="importMsg" class="hint" aria-live="polite"></p>
-  </section>
+  <p id="notice" class="notice" data-kind="" aria-live="polite" hidden></p>
 
-  <section class="panel">
-    <div class="row between">
+  <nav class="seg" role="tablist" aria-label="Proxy sections">
+    <button class="seg-btn on" data-tab="profiles" type="button">Profiles</button>
+    <button class="seg-btn" data-tab="import" type="button">Import</button>
+    <button class="seg-btn" data-tab="tools" type="button">Tools</button>
+  </nav>
+
+  <section id="tab-profiles" class="tabpane">
+    <div class="row between tabhead">
       <h2>Profiles</h2>
       <span id="count" class="hint"></span>
     </div>
+    <input id="filterBox" class="kit-input filter" type="search" placeholder="Filter by name, server or protocol" autocomplete="off" spellcheck="false">
     <div id="list" class="list"></div>
-    <p id="emptyMsg" class="hint">No profiles yet. Import a subscription URL or paste a share link above — sample links are one tap away if you just want to look around.</p>
+    <div id="emptyState" class="empty">
+      <p class="empty-title">No profiles yet</p>
+      <p class="hint">Add a subscription or paste a share link. Subscription URLs usually look like <span class="mono">https://…/link/TOKEN</span></p>
+      <div class="row gap center">
+        <button id="emptyImportBtn" class="btn pri" type="button">Import</button>
+        <button id="emptySampleBtn" class="btn" type="button">Load samples</button>
+      </div>
+    </div>
+    <p class="row-end"><button id="clearBtn" class="btn plain small" type="button">Clear all profiles</button></p>
   </section>
 
-  <details class="panel">
-    <summary>Generated sing-box config</summary>
-    <pre id="configPreview" class="code"></pre>
-  </details>
+  <section id="tab-import" class="tabpane" hidden>
+    <div class="panel">
+      <h2>Subscription URL</h2>
+      <p class="hint top-hint">Fetched on-device by the supervisor service — paste your provider's subscription link.</p>
+      <input id="subUrl" class="kit-input grow-field" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/sub">
+      <button id="subBtn" class="btn pri wide bigbtn" type="button">Import subscription</button>
+    </div>
+    <div class="panel">
+      <h2>Share links</h2>
+      <p class="hint top-hint">One per line: vless://, vmess://, trojan://, ss://, hysteria2://, tuic://</p>
+      <textarea id="pasteBox" class="kit-input area" rows="5" spellcheck="false" placeholder="vless://uuid@server:443?security=tls#Name"></textarea>
+      <button id="addBtn" class="btn pri wide bigbtn" type="button">Add pasted links</button>
+    </div>
+    <div class="panel">
+      <h2>QR code</h2>
+      <p class="hint top-hint">Redfin has no camera service yet, so scanning isn't available. If someone sends you a QR, ask for the link instead — it works exactly the same here.</p>
+      <button id="scanBtn" class="btn wide bigbtn" type="button">Scan QR</button>
+      <button id="sampleBtn" class="btn plain wide bigbtn" type="button">Load sample profiles</button>
+    </div>
+  </section>
 
-  <details class="panel">
-    <summary>sing-box log</summary>
-    <pre id="logView" class="code">Nothing yet — connect a profile and the log will show up here.</pre>
-  </details>
+  <section id="tab-tools" class="tabpane" hidden>
+    <div class="panel">
+      <div class="row between">
+        <h2>Supervisor</h2>
+        <button id="retryBtn" class="btn plain small" type="button">Retry</button>
+      </div>
+      <pre id="supInfo" class="code">Checking…</pre>
+    </div>
+    <div class="panel">
+      <div class="row between">
+        <h2>Generated config</h2>
+        <button id="copyCfgBtn" class="btn plain small" type="button">Copy</button>
+      </div>
+      <pre id="configPreview" class="code"></pre>
+    </div>
+    <div class="panel">
+      <div class="row between">
+        <h2>sing-box log</h2>
+        <button id="logBtn" class="btn plain small" type="button">Refresh</button>
+      </div>
+      <pre id="logView" class="code">Nothing yet — connect a profile and the log will show up here.</pre>
+    </div>
+  </section>
+
+  <div class="dock">
+    <button id="connectBtn" class="btn pri wide connect" type="button">Connect</button>
+  </div>
 </main>
 <script src="app.js"></script>
 </body>

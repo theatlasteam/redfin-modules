@@ -374,6 +374,8 @@ const $ = function (id) { return document.getElementById(id); };
 
 let state = { profiles: [], selectedId: null };
 let supStatus = null;
+let filterText = "";
+let busy = false;
 
 function loadState() {
   try {
@@ -395,12 +397,91 @@ function selectedProfile() {
   return state.profiles.find(function (p) { return p.id === state.selectedId; }) || null;
 }
 
+function switchTab(name) {
+  document.querySelectorAll(".seg-btn").forEach(function (b) {
+    b.classList.toggle("on", b.dataset.tab === name);
+  });
+  ["profiles", "import", "tools"].forEach(function (t) {
+    const el = $("tab-" + t);
+    if (el) el.hidden = t !== name;
+  });
+}
+
+function setNotice(text, kind) {
+  const n = $("notice");
+  if (!n) return;
+  if (!text) {
+    n.hidden = true;
+    n.textContent = "";
+    n.dataset.kind = "";
+    return;
+  }
+  n.hidden = false;
+  n.dataset.kind = kind || "info";
+  n.textContent = text;
+}
+
+function setBusy(b) {
+  busy = b;
+  const btn = $("connectBtn");
+  if (!btn) return;
+  btn.disabled = b;
+  if (b) btn.textContent = supStatus && supStatus.running ? "Disconnecting…" : "Connecting…";
+  else btn.textContent = supStatus && supStatus.running ? "Disconnect" : "Connect";
+}
+
+function updateSupervisorInfo() {
+  const el = $("supInfo");
+  if (!el) return;
+  if (!supStatus) {
+    el.textContent =
+      "Supervisor: unreachable\n" +
+      "The local proxy-supervisor service (127.0.0.1:17890) is not answering.\n" +
+      "On device that usually means the module service is stopped —\n" +
+      "restart the Proxy service, then tap Retry.";
+    return;
+  }
+  const lines = [
+    "Supervisor: " + (supStatus.running ? "running (pid " + supStatus.pid + ")" : "stopped"),
+    "sing-box: " + (supStatus.singbox_present
+      ? "present" + (supStatus.version ? " — " + supStatus.version : "")
+      : "missing") +
+      (supStatus.downloading ? " (downloading…)" : ""),
+    "config: " + (supStatus.config_present ? "saved" : "none yet"),
+  ];
+  el.textContent = lines.join("\n");
+}
+
+function refreshSummary() {
+  const nameEl = $("currentName");
+  const addrEl = $("currentAddr");
+  const hintEl = $("currentHint");
+  if (!nameEl) return;
+  const sel = selectedProfile();
+  if (sel) {
+    nameEl.textContent = sel.name;
+    addrEl.textContent = sel.type.toUpperCase() + " · " + sel.server + ":" + sel.port;
+  } else {
+    nameEl.textContent = "No profile selected";
+    addrEl.textContent = state.profiles.length
+      ? "Tap a profile below to select it."
+      : "Import a subscription or paste a share link to get started.";
+  }
+  if (hintEl) {
+    if (!supStatus) hintEl.textContent = "Supervisor service unreachable — Connect won't work until it is running. Tap the status pill to retry.";
+    else if (supStatus.downloading) hintEl.textContent = "First run: downloading sing-box… this can take a minute on slow Wi-Fi.";
+    else hintEl.textContent = "";
+  }
+}
+
 function setStatus(kind, text) {
   const dot = $("statusDot"); const label = $("statusText");
   if (dot) dot.dataset.state = kind;
   if (label) label.textContent = text;
   const btn = $("connectBtn");
-  if (btn) btn.textContent = supStatus && supStatus.running ? "Disconnect" : "Connect";
+  if (btn && !busy) btn.textContent = supStatus && supStatus.running ? "Disconnect" : "Connect";
+  updateSupervisorInfo();
+  refreshSummary();
 }
 
 function sup(path, opts) {
@@ -426,13 +507,13 @@ function sup(path, opts) {
 async function refreshStatus() {
   try {
     supStatus = await sup("/status");
-    if (supStatus.downloading) setStatus("downloading", "Downloading sing-box…");
+    if (supStatus.downloading) setStatus("downloading", "Downloading…");
     else if (supStatus.running) setStatus("on", "Connected");
-    else if (!supStatus.singbox_present) setStatus("downloading", "sing-box not installed yet…");
+    else if (!supStatus.singbox_present) setStatus("downloading", "Installing…");
     else setStatus("off", "Disconnected");
   } catch (e) {
     supStatus = null;
-    setStatus("err", "Supervisor unreachable");
+    setStatus("err", "Offline");
   }
 }
 
@@ -447,15 +528,26 @@ async function refreshLog() {
   }
 }
 
+function profileMatches(p, q) {
+  if (!q) return true;
+  const hay = (p.name + " " + p.server + " " + p.type + " " + p.port).toLowerCase();
+  return hay.indexOf(q.toLowerCase()) >= 0;
+}
+
 function renderProfiles() {
   const list = $("list");
   if (!list) return;
   list.textContent = "";
-  state.profiles.forEach(function (p) {
+  const filtered = state.profiles.filter(function (p) { return profileMatches(p, filterText); });
+
+  filtered.forEach(function (p) {
     const row = document.createElement("div");
     row.className = "profile" + (p.id === state.selectedId ? " selected" : "");
     row.setAttribute("role", "button");
     row.setAttribute("tabindex", "0");
+
+    const selDot = document.createElement("span");
+    selDot.className = "sel-dot";
 
     const chip = document.createElement("span");
     chip.className = "chip";
@@ -487,20 +579,42 @@ function renderProfiles() {
       saveState(); renderProfiles();
     });
 
+    function select() {
+      state.selectedId = p.id;
+      saveState(); renderProfiles();
+    }
+    row.appendChild(selDot);
     row.appendChild(chip);
     row.appendChild(meta);
     row.appendChild(del);
-    row.addEventListener("click", function () {
-      state.selectedId = p.id;
-      saveState(); renderProfiles();
+    row.addEventListener("click", select);
+    row.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(); }
     });
     list.appendChild(row);
   });
 
-  const empty = $("emptyMsg");
-  if (empty) empty.style.display = state.profiles.length ? "none" : "";
+  if (state.profiles.length && filtered.length === 0) {
+    const none = document.createElement("p");
+    none.className = "hint";
+    none.textContent = "No profiles match \"" + filterText + "\".";
+    list.appendChild(none);
+  }
+
+  const empty = $("emptyState");
+  if (empty) empty.hidden = state.profiles.length > 0;
+
+  const filterBox = $("filterBox");
+  if (filterBox) filterBox.hidden = state.profiles.length <= 3 && !filterText;
+
   const count = $("count");
-  if (count) count.textContent = state.profiles.length ? state.profiles.length + " profile(s)" : "";
+  if (count) {
+    count.textContent = state.profiles.length
+      ? (filtered.length !== state.profiles.length
+          ? filtered.length + " of " + state.profiles.length
+          : state.profiles.length + " profile(s)")
+      : "";
+  }
 
   const preview = $("configPreview");
   if (preview) {
@@ -509,6 +623,7 @@ function renderProfiles() {
       ? JSON.stringify(buildSingBoxConfig(sel), null, 2)
       : "(select a profile to preview its generated config)";
   }
+  refreshSummary();
 }
 
 function importText(text, sourceLabel) {
@@ -518,17 +633,15 @@ function importText(text, sourceLabel) {
   const fresh = result.profiles.filter(function (p) { return !seen[p.raw]; });
   state.profiles = state.profiles.concat(fresh);
   if (fresh.length && !selectedProfile()) state.selectedId = fresh[0].id;
-  if (fresh.length && !state.selectedId) state.selectedId = fresh[0].id;
   saveState();
   renderProfiles();
-  const msg = $("importMsg");
-  if (msg) {
-    msg.textContent =
-      (sourceLabel ? sourceLabel + ": " : "") +
-      "imported " + fresh.length + " profile(s)" +
-      (result.profiles.length - fresh.length ? " (" + (result.profiles.length - fresh.length) + " already present)" : "") +
-      (result.errors.length ? " · " + result.errors.length + " line(s) skipped: " + result.errors[0] : "");
-  }
+  const msg =
+    (sourceLabel ? sourceLabel + ": " : "") +
+    "imported " + fresh.length + " profile(s)" +
+    (result.profiles.length - fresh.length ? " (" + (result.profiles.length - fresh.length) + " already present)" : "") +
+    (result.errors.length ? " · " + result.errors.length + " line(s) skipped: " + result.errors[0] : "");
+  setNotice(msg, fresh.length ? (result.errors.length ? "warn" : "ok") : "err");
+  if (fresh.length) switchTab("profiles");
   return fresh.length;
 }
 
@@ -564,30 +677,33 @@ function sampleLinks() {
   ].join("\n");
 }
 
+function loadSamples() {
+  importText(sampleLinks(), "Samples");
+}
+
 async function onConnectToggle() {
-  const btn = $("connectBtn");
-  const hint = $("hint");
   try {
     if (supStatus && supStatus.running) {
-      btn.disabled = true; btn.textContent = "Disconnecting…";
+      setBusy(true);
       await sup("/stop", { method: "POST", body: "{}" });
-      if (hint) hint.textContent = "Disconnected. sing-box stopped; routes restored by the supervisor.";
+      setNotice("Disconnected — sing-box stopped and system routes restored.", "ok");
     } else {
       const sel = selectedProfile();
       if (!sel) {
-        if (hint) hint.textContent = "Import a profile first — paste a share link or load the samples.";
+        setNotice("No profile selected — pick one in the Profiles tab first.", "err");
+        switchTab("profiles");
         return;
       }
-      btn.disabled = true; btn.textContent = "Connecting…";
+      setBusy(true);
       const config = buildSingBoxConfig(sel);
       await sup("/apply", { method: "POST", body: JSON.stringify(config), timeout: 15000 });
-      if (hint) hint.textContent = "Config applied via supervisor. If sing-box failed to start, check the log below.";
+      setNotice("Connected to \"" + sel.name + "\" via sing-box TUN. If traffic doesn't flow, open Tools → sing-box log.", "ok");
       refreshLog();
     }
   } catch (e) {
-    if (hint) hint.textContent = "Error: " + (e && e.message ? e.message : e) + " — is the proxy supervisor service running?";
+    setNotice("Error: " + (e && e.message ? e.message : e) + " — is the proxy supervisor service running? See Tools → Supervisor.", "err");
   } finally {
-    if (btn) btn.disabled = false;
+    setBusy(false);
     refreshStatus();
   }
 }
@@ -599,21 +715,47 @@ function init() {
   refreshStatus();
   setInterval(refreshStatus, 3000);
 
-  $("connectBtn").addEventListener("click", onConnectToggle);
-
-  $("scanBtn").addEventListener("click", function () {
-    const msg = $("importMsg");
-    if (msg) msg.textContent = "QR scanning needs a camera — Redfin has no camera service yet. Paste the link (or its subscription URL) instead; it ends up in the same place.";
+  document.querySelectorAll(".seg-btn").forEach(function (b) {
+    b.addEventListener("click", function () { switchTab(b.dataset.tab); });
   });
 
-  $("sampleBtn").addEventListener("click", function () {
-    importText(sampleLinks(), "Samples");
+  $("statusPill").addEventListener("click", function () { refreshStatus(); });
+  $("retryBtn").addEventListener("click", function () {
+    setNotice("Checking supervisor…", "info");
+    refreshStatus();
+  });
+
+  $("connectBtn").addEventListener("click", onConnectToggle);
+
+  const filterBox = $("filterBox");
+  if (filterBox) {
+    filterBox.addEventListener("input", function () {
+      filterText = filterBox.value.trim();
+      renderProfiles();
+    });
+  }
+
+  $("scanBtn").addEventListener("click", function () {
+    setNotice("QR scanning needs a camera — Redfin has no camera service yet. Paste the link or subscription URL instead; it ends up in the same place.", "warn");
+  });
+
+  $("sampleBtn").addEventListener("click", loadSamples);
+  const emptySample = $("emptySampleBtn");
+  if (emptySample) emptySample.addEventListener("click", loadSamples);
+  const emptyImport = $("emptyImportBtn");
+  if (emptyImport) emptyImport.addEventListener("click", function () {
+    switchTab("import");
+    const u = $("subUrl");
+    if (u && u.focus) u.focus();
   });
 
   $("addBtn").addEventListener("click", function () {
     const box = $("pasteBox");
     const text = box.value.trim();
-    if (!text) return;
+    if (!text) {
+      setNotice("Paste at least one share link first.", "warn");
+      return;
+    }
     importText(text, "Pasted links");
     box.value = "";
   });
@@ -625,25 +767,36 @@ function init() {
     state = { profiles: [], selectedId: null };
     saveState();
     renderProfiles();
-    const msg = $("importMsg");
-    if (msg) msg.textContent = "All profiles cleared.";
+    setNotice("All profiles cleared.", "ok");
     refreshStatus();
   });
 
   $("subBtn").addEventListener("click", async function () {
     const url = $("subUrl").value.trim();
-    const msg = $("importMsg");
-    if (!url) return;
-    if (msg) msg.textContent = "Fetching subscription…";
+    if (!url) {
+      setNotice("Paste a subscription URL first.", "warn");
+      return;
+    }
+    setNotice("Fetching subscription…", "info");
     try {
       const text = await fetchSubscriptionText(url);
       importText(text, "Subscription");
     } catch (e) {
-      if (msg) msg.textContent = "Fetch failed: " + (e && e.message ? e.message : e) + " — check the URL and connection, or paste the subscription contents instead.";
+      setNotice("Fetch failed: " + (e && e.message ? e.message : e) + " — check the URL and connection, or paste the subscription contents instead.", "err");
     }
   });
 
   $("logBtn").addEventListener("click", refreshLog);
+
+  $("copyCfgBtn").addEventListener("click", async function () {
+    const text = $("configPreview").textContent || "";
+    try {
+      await navigator.clipboard.writeText(text);
+      setNotice("Config copied to clipboard.", "ok");
+    } catch (e) {
+      setNotice("Clipboard unavailable here — long-press the config text to copy it manually.", "warn");
+    }
+  });
 }
 
 if (typeof document !== "undefined") {
