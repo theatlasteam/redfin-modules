@@ -136,6 +136,7 @@
   function wonder(state) {
     /* window.RedfinShell state push (store shell contract). */
     if (!state) return;
+    if (state.state) state = state.state;
     reasons.app = !!state.appOpen;
     reasons.locked = !!state.locked;
     refreshPause();

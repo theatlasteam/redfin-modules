@@ -46,10 +46,8 @@
     var(--aurora-curtain) 66%,
     transparent 80%
   );
-  filter: blur(14px);
   opacity: 0.85;
   transform: rotate(-7deg) scale(1.15);
-  animation: redfin-aurora-sway var(--aurora-sway-dur) ease-in-out infinite alternate;
 }
 
 /* Stars: two offset dot tiles twinkling out of phase. */
@@ -65,11 +63,17 @@
     radial-gradient(1.5px 1.5px at 118px 104px, rgba(255, 255, 255, 0.4) 50%, transparent 52%);
   background-size: 140px 130px;
   opacity: 0.55;
-  animation: redfin-aurora-twinkle 3.4s ease-in-out infinite alternate;
 }
 
 #redfin-aurora.redfin-aurora-no-stars::after {
   display: none;
+}
+
+/* Freeze the live wallpaper whenever an app window covers the home screen. */
+#device.app-active #redfin-aurora,
+#device.app-active #redfin-aurora::before,
+#device.app-active #redfin-aurora::after {
+  animation-play-state: paused;
 }
 
 #redfin-aurora.redfin-aurora-paused,
@@ -113,12 +117,4 @@
   to   { transform: translate3d(2.2%, 1.6%, 0) scale(1.13); }
 }
 
-@keyframes redfin-aurora-sway {
-  from { transform: rotate(-8deg) translate3d(-2%, 1.5%, 0) scale(1.15); }
-  to   { transform: rotate(-6deg) translate3d(2%, -2%, 0) scale(1.22); }
-}
 
-@keyframes redfin-aurora-twinkle {
-  from { opacity: 0.38; }
-  to   { opacity: 0.68; }
-}

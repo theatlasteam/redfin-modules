@@ -339,6 +339,7 @@
   }
   function onShellState(state) {
     if (disposed || !state) return;
+    if (state.state) state = state.state;
     if (typeof state.locked === "boolean") locked = state.locked;
     render();
   }

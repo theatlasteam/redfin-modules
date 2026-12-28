@@ -53,6 +53,7 @@
       }
     }
     if (!state) return;
+    if (state.state) state = state.state;
     var back = bar.querySelector('[data-action="back"]');
     var apps = bar.querySelector('[data-action="apps"]');
     if (apps) apps.classList.toggle("is-active", !!state.drawerOpen);
