@@ -81,6 +81,18 @@ org.redfin.mod.serpent/              # app module (UIKit)
     app.js                           # neon snake game
     style.css
     icon.svg
+org.redfin.mod.proxy/                # app + supervisor service (sing-box TUN)
+  module.toml                        # kind = "app" with exec (supervisor)
+  binaries/
+    proxy-supervisor                 # arm64 static supervisor (source in supervisor/)
+  supervisor/
+    proxy-supervisor.c               # control API: status/apply/stop/fetch/log
+  apps/proxy/
+    manifest.webmanifest
+    index.html
+    app.js                           # profile manager + sing-box config generator
+    style.css
+    icon.svg
 ```
 
 ## Catalog format
@@ -161,6 +173,10 @@ Installs the standalone `synth` app under `/data/redfin/apps/synth/`, built on t
 ### `org.redfin.mod.serpent` — Serpent (`kind = "app"`, web app)
 
 Installs the standalone `serpent` app under `/data/redfin/apps/serpent/`, built on the shared UI kit. A neon snake game on canvas: swipe the board, tap the direction pad, or use arrow keys/WASD; eating orbs grows the snake and speeds it up, and every fourth orb spawns a timed star bonus worth triple. Score HUD, pause, game-over sheet, and best-score persistence in `localStorage`. Works entirely offline.
+
+### `org.redfin.mod.proxy` — Proxy (`kind = "app"`, web app + supervisor service)
+
+Installs the `proxy` app under `/data/redfin/apps/proxy/` plus a supervised native service (`binaries/proxy-supervisor`, source in `supervisor/proxy-supervisor.c`). A Throne-style sing-box client: import a subscription URL (fetched device-side by the supervisor) or paste share links (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC), manage profiles in `localStorage`, and connect — the app generates a full sing-box TUN config (`auto_route`, DNS hijack, mixed stack) and POSTs it to the supervisor on `127.0.0.1:17890`, which validates it with `sing-box check`, spawns sing-box, and serves status/log back to the app. QR *scanning* is not available (Redfin has no camera service yet); the button explains that and points at paste/import. On first run the supervisor downloads the official `sing-box` linux-arm64 tarball (needs `curl` or busybox `wget` with HTTPS and `tar` on the device, or sideload the binary to `binaries/sing-box`). v0.1.0 caveats: IPv4 TUN only, nftables `auto_redirect` not used, and the generated config is previewed in-app for debugging.
 
 ## Shared UI Kit module
 

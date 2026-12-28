@@ -94,12 +94,12 @@
         },
         {
           "path": "org.redfin.mod.navbuttons/shell.css",
-          "sha256": "a13c454f8b26e783df419c4738eee7f89bec8389dd0072b55f94b4e5d32f5e3e",
+          "sha256": "4d6833bb770575debcc340e4e0ef477689328239178a61eb332f8ad51f84e0b2",
           "executable": false
         },
         {
           "path": "org.redfin.mod.navbuttons/shell.js",
-          "sha256": "686644575c28d85b452bcf50cc339546ec8de738d7f462e1ab3f096ddbdad7ab",
+          "sha256": "c12ff036894c3a74d2d7a6c4dc061bd57368695bb3c50ff3ac7d87ec722b3d7f",
           "executable": false
         }
       ]
@@ -200,12 +200,12 @@
         },
         {
           "path": "org.redfin.mod.aurora/shell.css",
-          "sha256": "faa3dfa3b0b927d9392058bf2917f0dc98f7eb1b8111fad133ffb55a3fd89d6c",
+          "sha256": "66de9e9736269dc47a72dd043ce785d381e99db162068222d715384ff8956ad6",
           "executable": false
         },
         {
           "path": "org.redfin.mod.aurora/shell.js",
-          "sha256": "19dcaded9c76f036e44b80fa204597ad90117436c5ed1307d5ba4cc245263fa1",
+          "sha256": "9fe7870f0d9c606b8f0e0889a01921cc68829849e9f486c1cf780777b5e6882a",
           "executable": false
         },
         {
@@ -230,7 +230,7 @@
         },
         {
           "path": "org.redfin.mod.aurora/apps/aurora/style.css",
-          "sha256": "1cd979e20c0e4546e97c14d372703c858b97540e7af94659e78514f8fa8c19f2",
+          "sha256": "7551d310cae581d8457280c427352cbaaa9ce7e32c24920a34cf0e2401ae4e83",
           "executable": false
         }
       ]
@@ -259,7 +259,7 @@
         },
         {
           "path": "org.redfin.mod.pulse/shell.js",
-          "sha256": "100fe00aad902489be92b9a62a48f6bf7e74290a1c4be935467b22576c849cbf",
+          "sha256": "f19f22ca7105003fc3c4ed9625acb9dea28c9d5eca9779c9c0944d4a6e077fad",
           "executable": false
         }
       ]
@@ -351,7 +351,63 @@
         },
         {
           "path": "org.redfin.mod.serpent/apps/serpent/style.css",
-          "sha256": "824bef4e8ac488be8be7cc2b2d0a0bedd9df77409a65a342aa010597a54eb0d3",
+          "sha256": "de07cd71b72269b63869c70f8474c27351131d9d196138db3c1301782b2b9578",
+          "executable": false
+        }
+      ]
+    },
+    {
+      "id": "org.redfin.mod.proxy",
+      "name": "Proxy",
+      "version": "0.1.0",
+      "description": "Throne-style proxy client: import subscriptions and share links, manage profiles, and tunnel all traffic through sing-box (TUN) via a local supervisor service.",
+      "author": "theatlasteam",
+      "kind": "app",
+      "category": "Utilities",
+      "icon": "org.redfin.mod.proxy/apps/proxy/icon.svg",
+      "apps": [
+        "proxy"
+      ],
+      "service": true,
+      "files": [
+        {
+          "path": "org.redfin.mod.proxy/module.toml",
+          "sha256": "016bba8d6342b26814d568badd0b76b70dfbabc14083ad1c04331db0f4a709c9",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.proxy/apps/proxy/app.js",
+          "sha256": "8737319f9acbf40b37292f1dea8b8df3ae2905eb4c3b1893c782e649af3a58da",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.proxy/apps/proxy/icon.svg",
+          "sha256": "706e3e94a83d7e8f6aada186954b92b69809062e04e8be0f8a26d46b129d1ec0",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.proxy/apps/proxy/index.html",
+          "sha256": "12fb647bd8700c966194a8756acef155196025a7b2cadfc83f0d65d2035eae7e",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.proxy/apps/proxy/manifest.webmanifest",
+          "sha256": "43c0333619280e222af634f72a0e3ee0afecc651260fb8c6a71f93dcb2004a9c",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.proxy/apps/proxy/style.css",
+          "sha256": "54c964d10ce81a6d48cdca6340372588340b5737d442510589d78e8eaea7f32f",
+          "executable": false
+        },
+        {
+          "path": "org.redfin.mod.proxy/binaries/proxy-supervisor",
+          "sha256": "ff6a13da102a075097459b042f5edf2ae11db6df304a772fd195e857f059ba6f",
+          "executable": true
+        },
+        {
+          "path": "org.redfin.mod.proxy/supervisor/proxy-supervisor.c",
+          "sha256": "34a105c7dfdda5fc4a773dc010566691255f1f74e0726098996550c4e9b2165a",
           "executable": false
         }
       ]

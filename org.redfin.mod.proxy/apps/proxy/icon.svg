@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Proxy — Redfin fin">
+  <defs>
+    <linearGradient id="proxyIconGrad" gradientUnits="userSpaceOnUse" x1="60" y1="54" x2="196" y2="194">
+      <stop offset="0%" stop-color="#FF5E3A" />
+      <stop offset="50%" stop-color="#E11D48" />
+      <stop offset="100%" stop-color="#881337" />
+    </linearGradient>
+    <clipPath id="proxyIconMask">
+      <path d="M 62 192 C 74 118, 120 64, 194 56 C 186 118, 166 166, 136 192 Z" />
+    </clipPath>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#000000" />
+  <rect x="3" y="3" width="250" height="250" rx="53" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="3" />
+  <g clip-path="url(#proxyIconMask)">
+    <rect x="40" y="52" width="170" height="38" fill="url(#proxyIconGrad)" />
+    <rect x="40" y="102" width="170" height="40" fill="url(#proxyIconGrad)" />
+    <rect x="40" y="154" width="170" height="42" fill="url(#proxyIconGrad)" />
+  </g>
+</svg>

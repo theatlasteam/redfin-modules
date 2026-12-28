@@ -1,0 +1,16 @@
+id = "org.redfin.mod.proxy"
+name = "Proxy"
+version = "0.1.0"
+kind = "app"
+exec = "/data/redfin/modules/org.redfin.mod.proxy/binaries/proxy-supervisor"
+args = [
+  "/data/redfin/modules/org.redfin.mod.proxy/binaries/sing-box",
+  "/data/redfin/modules/org.redfin.mod.proxy/config.json",
+  "127.0.0.1:17890",
+  "https://github.com/SagerNet/sing-box/releases/download/v1.14.11/sing-box-1.14.11-linux-arm64.tar.gz",
+]
+provides = ["app.proxy"]
+requires = []
+restart = "on-failure"
+enabled = true
+priority = 60
